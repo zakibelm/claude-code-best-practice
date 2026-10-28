@@ -170,7 +170,11 @@ Repos primarily known as curated libraries of `SKILL.md` files (distinct from fu
 | [agent-skills](https://github.com/addyosmani/agent-skills) | 27k | 21 |
 | [awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | 25k | 1,424+ (curated list) |
 | [claude-skills](https://github.com/alirezarezvani/claude-skills) | 15k | 246 (across 9 domains) |
+| [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) | 250 | 1 (`/effects`, 45 video effects) |
+| [claude-arabic-effects](https://github.com/mo3tawesome/claude-arabic-effects) | 3 | 1 (`/effects`, 42 video effects, Arabic RTL fork) |
 | [shanraisshan/draw-json-architecture-skill](https://github.com/shanraisshan/draw-json-architecture-skill) | 0 | 1 |
+
+> **Video effects install:** clone **one** of the two into `~/.claude/skills/effects` (e.g. `git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects`), then restart Claude Code. Pick either the original or the Arabic fork — both are named `effects` and install into the same folder, so they can't coexist.
 
 <p align="center">
   <img src="!/claude-jumping.svg" alt="section divider" width="60" height="50">
