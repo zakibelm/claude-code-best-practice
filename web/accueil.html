@@ -61,16 +61,48 @@ button{cursor:pointer;}
 .err{color:var(--red);font-size:.8rem;min-height:18px;margin-bottom:10px;}
 .actions{display:flex;gap:10px;justify-content:flex-end;}
 
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:24px;z-index:40;}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;font-weight:700;letter-spacing:.08em;flex-shrink:0;text-decoration:none;}
+.nav-links{display:flex;gap:2px;flex:1;}
+.nav-link{color:var(--text2);text-decoration:none;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:4px;transition:color .15s,background .15s;white-space:nowrap;}
+.nav-link:hover{color:var(--text);background:var(--bg3);}
+.nav-link.active{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-email{font-size:.72rem;color:var(--text3);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.btn-sm{padding:7px 14px;font-size:.72rem;}
+@media(max-width:640px){.nav-links{display:none;}.nav-email{display:none;}}
+
+/* PAGES AUTHENTIFIÉES */
+.dashboard,.chat,.pipeline-page,.auto-page,.stratege-page{padding-top:72px;}
+
 /* DASHBOARD */
-.dashboard{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;gap:28px;}
+.dashboard{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px 24px 40px;gap:28px;}
 .dash-head{text-align:center;}
 .dash-head h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:8px;}
 .dash-head p{color:var(--text2);font-size:.9rem;}
-.dash-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:700px;}
-.dash-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px 22px;width:200px;text-align:left;}
+.dash-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:780px;}
+.dash-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:22px 24px;width:220px;text-align:left;text-decoration:none;color:inherit;transition:border-color .2s,background .2s;cursor:pointer;display:block;}
+.dash-card:hover{border-color:var(--gold);background:var(--bg3);}
 .dash-card b{display:block;color:var(--gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
-.dash-card span{font-size:.88rem;color:var(--text2);line-height:1.5;}
+.dash-card span{font-size:.88rem;color:var(--text2);line-height:1.5;display:block;}
+.dash-card .arrow{font-size:.7rem;color:var(--text3);margin-top:10px;}
 .dash-email{font-size:.8rem;color:var(--text3);}
+
+/* PAGE PIPELINE */
+.pipeline-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:80px 24px 40px;gap:24px;}
+.page-head{text-align:center;max-width:640px;}
+.page-head .tagline{font-family:'Playfair Display',serif;font-size:.82rem;color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px;}
+.page-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;}
+.page-head p{color:var(--text2);font-size:.9rem;margin-top:10px;line-height:1.6;}
+.info-cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:700px;}
+.info-card{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:16px 18px;flex:1;min-width:160px;}
+.info-card b{display:block;font-size:.7rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.info-card span{font-size:.83rem;color:var(--text2);line-height:1.45;}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle;}
+
+/* PAGE AUTOMATISATIONS */
+.auto-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:80px 24px 40px;gap:24px;}
 
 /* CHAT */
 .chat{display:flex;flex-direction:column;height:100vh;max-width:860px;margin:0 auto;}
@@ -100,6 +132,21 @@ button{cursor:pointer;}
 </style>
 </head>
 <body>
+
+<!-- NAVBAR (authenticated) -->
+<nav class="navbar hidden" id="navbar">
+  <a href="/dashboard" class="nav-logo">MOS</a>
+  <div class="nav-links">
+    <a href="/dashboard" class="nav-link" data-page="dashboard">Tableau de bord</a>
+    <a href="/stratege" class="nav-link" data-page="stratege">Stratège IA</a>
+    <a href="/pipeline" class="nav-link" data-page="pipeline">Pipeline Vidéo</a>
+    <a href="/automatisations" class="nav-link" data-page="automatisations">Automatisations</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-email" id="navEmail"></span>
+    <button class="btn btn-ghost btn-sm" id="navLogoutBtn">Déconnexion</button>
+  </div>
+</nav>
 
 <!-- ACCUEIL -->
 <section class="hero" id="hero">
@@ -173,8 +220,35 @@ button{cursor:pointer;}
   </form>
 </div>
 
-<!-- CHAT -->
-<section class="chat hidden" id="chat">
+<!-- DASHBOARD -->
+<section class="dashboard hidden" id="dashboard">
+  <div class="dash-head">
+    <div class="tagline">Tableau de bord</div>
+    <h1>Bienvenue sur <span>MOS</span></h1>
+    <p class="dash-email" id="dashEmail"></p>
+  </div>
+  <div class="dash-cards">
+    <a href="/stratege" class="dash-card">
+      <b>Stratège IA</b>
+      <span>Analysez votre marché, définissez votre positionnement et obtenez votre diagnostic.</span>
+      <div class="arrow">Démarrer une stratégie →</div>
+    </a>
+    <a href="/pipeline" class="dash-card">
+      <b>Pipeline Vidéo</b>
+      <span>Produisez du contenu vidéo IA à partir de votre stratégie et publiez automatiquement.</span>
+      <div class="arrow">Voir le pipeline →</div>
+    </a>
+    <a href="/automatisations" class="dash-card">
+      <b>Automatisations</b>
+      <span>n8n, ComfyUI et fal.ai connectés. Vos workflows IA tournent en continu.</span>
+      <div class="arrow">Gérer →</div>
+    </a>
+  </div>
+  <button class="btn" id="startChatBtn" style="margin-top:4px">Démarrer une stratégie</button>
+</section>
+
+<!-- STRATÈGE IA (chat) -->
+<section class="chat stratege-page hidden" id="stratege">
   <div class="chat-head">
     <div class="who"><b>Stratège MOS</b><span id="chatCompany"></span></div>
     <button class="btn btn-ghost" id="newBtn" style="padding:8px 14px">Nouvelle rencontre</button>
@@ -186,30 +260,34 @@ button{cursor:pointer;}
   </form>
 </section>
 
-<!-- DASHBOARD -->
-<section class="dashboard hidden" id="dashboard">
-  <div class="dash-head">
-    <div class="tagline">Tableau de bord</div>
-    <h1>Bienvenue sur <span>MOS</span></h1>
-    <p class="dash-email" id="dashEmail"></p>
+<!-- PIPELINE VIDÉO -->
+<section class="pipeline-page hidden" id="pipeline">
+  <div class="page-head">
+    <div class="tagline">Pipeline Vidéo IA</div>
+    <h2>Votre chaîne de production <span style="color:var(--gold)">automatisée</span></h2>
+    <p>De la stratégie au contenu publié : chaque étape du pipeline est alimentée par l'IA et déclenchée automatiquement.</p>
   </div>
-  <div class="dash-cards">
-    <div class="dash-card">
-      <b>Pipeline Vidéo</b>
-      <span>Votre stratégie de contenu IA est active et prête à produire.</span>
-    </div>
-    <div class="dash-card">
-      <b>Stratège IA</b>
-      <span>Démarrez votre prochaine rencontre strategique.</span>
-    </div>
-    <div class="dash-card">
-      <b>Automatisations</b>
-      <span>n8n + ComfyUI connectés et opérationnels.</span>
-    </div>
+  <div class="info-cards">
+    <div class="info-card"><b><span class="status-dot"></span>Stratégie</b><span>Positionnement, persona et angles de contenu définis par le Stratège IA.</span></div>
+    <div class="info-card"><b><span class="status-dot"></span>Script</b><span>Génération automatique de scripts vidéo adaptés à votre audience.</span></div>
+    <div class="info-card"><b><span class="status-dot"></span>Vidéo IA</b><span>ComfyUI + fal.ai produisent les vidéos à partir des scripts.</span></div>
+    <div class="info-card"><b><span class="status-dot"></span>Publication</b><span>Blotato diffuse automatiquement sur vos réseaux sociaux.</span></div>
   </div>
-  <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
-    <button class="btn" id="startChatBtn">Démarrer une rencontre</button>
-    <button class="btn btn-ghost" id="logoutBtn">Se déconnecter</button>
+  <a href="/stratege" class="btn" style="text-decoration:none">Lancer une stratégie</a>
+</section>
+
+<!-- AUTOMATISATIONS -->
+<section class="auto-page hidden" id="automatisations">
+  <div class="page-head">
+    <div class="tagline">Automatisations</div>
+    <h2>Vos workflows <span style="color:var(--gold)">IA actifs</span></h2>
+    <p>Tous les composants du pipeline sont connectés et opérationnels sur votre VPS.</p>
+  </div>
+  <div class="info-cards">
+    <div class="info-card"><b><span class="status-dot"></span>n8n</b><span>Orchestration des workflows. Webhook MOS actif.</span></div>
+    <div class="info-card"><b><span class="status-dot"></span>ComfyUI</b><span>Génération d'images et de vidéos IA. GPU disponible.</span></div>
+    <div class="info-card"><b><span class="status-dot"></span>fal.ai</b><span>API de génération vidéo. Clé configurée côté serveur.</span></div>
+    <div class="info-card"><b><span class="status-dot"></span>Blotato</b><span>Publication sociale automatisée. Comptes connectés.</span></div>
   </div>
 </section>
 
@@ -291,7 +369,10 @@ $('intakeForm').onsubmit = async e => {
 
 // ---------- Chat ----------
 function openChat(company) {
-  $('overlay').classList.add('hidden'); $('hero').classList.add('hidden'); $('chat').classList.remove('hidden');
+  $('overlay').classList.add('hidden'); $('hero').classList.add('hidden');
+  $('navbar').classList.remove('hidden');
+  window.history.pushState({}, '', '/stratege');
+  $('stratege').classList.remove('hidden');
   $('chatCompany').textContent = company;
   $('input').focus();
 }
@@ -307,7 +388,7 @@ $('composer').onsubmit = async e => {
   finally { t.remove(); $('sendBtn').disabled = false; $('input').focus(); }
 };
 $('input').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('composer').requestSubmit(); } };
-$('newBtn').onclick = () => { try { sessionStorage.removeItem('mos_intake'); } catch (_) {} location.reload(); };
+$('newBtn').onclick = () => { try { sessionStorage.removeItem('mos_intake'); } catch (_) {} window.location.href = '/dashboard'; };
 
 function addMsg(who, text, isErr) {
   const d = document.createElement('div');
@@ -363,27 +444,51 @@ $('loginForm').onsubmit = async e => {
 // ---------- Route / SPA ----------
 (function initRoute() {
   const path = window.location.pathname;
-  if (path !== '/dashboard') return;
+  const AUTH_PAGES = { '/dashboard': 'dashboard', '/stratege': 'stratege', '/pipeline': 'pipeline', '/automatisations': 'automatisations' };
+  const sectionId = AUTH_PAGES[path];
+  if (!sectionId) return; // show hero
+
   let token = '';
   try { token = localStorage.getItem('mos_token') || ''; } catch (_) {}
   if (!token) { window.location.replace('/'); return; }
+
   $('hero').classList.add('hidden');
-  $('dashboard').classList.remove('hidden');
+  $('navbar').classList.remove('hidden');
+  $(sectionId).classList.remove('hidden');
+
+  // Active nav link
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === sectionId);
+  });
+
+  // Decode email
+  let email = '';
   try {
     const decoded = atob(token);
     const payloadStr = decoded.slice(0, decoded.lastIndexOf('.'));
     const payload = JSON.parse(payloadStr);
-    if (payload.email) $('dashEmail').textContent = payload.email;
+    email = payload.email || '';
   } catch (_) {}
+  if (email) {
+    if ($('dashEmail')) $('dashEmail').textContent = email;
+    if ($('navEmail')) $('navEmail').textContent = email;
+  }
+
+  // Restore chat session if on /stratege
+  if (sectionId === 'stratege') {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('mos_intake') || '{}');
+      if (saved.sessionId) { sessionId = saved.sessionId; $('chatCompany').textContent = saved.company || ''; }
+    } catch (_) {}
+  }
 })();
-if ($('logoutBtn')) $('logoutBtn').onclick = () => {
+
+function doLogout() {
   try { localStorage.removeItem('mos_token'); } catch (_) {}
   window.location.href = '/';
-};
-if ($('startChatBtn')) $('startChatBtn').onclick = () => {
-  $('dashboard').classList.add('hidden');
-  $('overlay').classList.remove('hidden');
-};
+}
+if ($('navLogoutBtn')) $('navLogoutBtn').onclick = doLogout;
+if ($('startChatBtn')) $('startChatBtn').onclick = () => { window.location.href = '/stratege'; };
 
 </script>
 </body>
