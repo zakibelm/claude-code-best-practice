@@ -1,7 +1,7 @@
 ---
 name: mos-marketeur-seo
 description: Marketer SEO/GEO MOS. Optimise le contenu pour les moteurs de recherche et la recherche géographique locale. Produit la structure SEO, les mots-clés, les métadonnées et les recommandations GEO (Google Business, avis, citations locales).
-model: sonnet
+model: haiku
 tools: Read, Write, WebSearch, Skill
 skills:
   - mos-dossier-client
