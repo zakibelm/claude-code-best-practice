@@ -129,6 +129,36 @@ button{cursor:pointer;}
 .sub{font-size:.9rem;color:rgba(255,255,255,.65);margin-bottom:1.2rem;}
 .err{color:#ff6b6b;font-size:.85rem;min-height:1rem;margin-bottom:.5rem;}
 .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem;}
+/* ── Dossier Wizard ─────────────────────────── */
+.dossier-wizard{max-width:680px;margin:0 auto;padding:72px 20px 40px;min-height:100vh;}
+.dos-stepper{display:flex;gap:8px;margin-bottom:32px;align-items:center;}
+.dos-step-dot{width:28px;height:28px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--text3);transition:all .3s;border:1px solid var(--border2);}
+.dos-step-dot.active{background:var(--gold);color:#1a1200;border-color:var(--gold);}
+.dos-step-dot.done{background:#1e3a1e;color:var(--green);border-color:rgba(62,207,142,.3);}
+.dos-step-line{flex:1;height:2px;background:var(--border2);}
+.dos-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);margin-bottom:8px;}
+.dos-sub{color:var(--text2);margin-bottom:28px;font-size:.9rem;line-height:1.5;}
+.dos-choice{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap;}
+.dos-choice-btn{flex:1;min-width:200px;padding:20px;border:2px solid var(--border2);border-radius:10px;background:var(--bg2);color:var(--text);cursor:pointer;text-align:left;transition:all .2s;}
+.dos-choice-btn:hover,.dos-choice-btn.selected{border-color:var(--gold);background:var(--gold3);}
+.dos-choice-btn b{display:block;font-size:1rem;margin-bottom:6px;color:var(--gold);}
+.dos-choice-btn span{font-size:.82rem;color:var(--text2);}
+.dos-section-title{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:20px 0 8px;}
+.dos-val-opts{display:flex;gap:10px;margin-bottom:4px;flex-wrap:wrap;}
+.dos-val-opt{flex:1;min-width:90px;padding:12px;border:2px solid var(--border2);border-radius:8px;background:var(--bg2);cursor:pointer;text-align:center;transition:all .2s;}
+.dos-val-opt:hover,.dos-val-opt.selected{border-color:var(--gold);background:var(--gold3);}
+.dos-val-opt b{display:block;margin-bottom:3px;font-size:.85rem;}
+.dos-val-opt span{font-size:.75rem;color:var(--text2);}
+.dos-nav{display:flex;justify-content:space-between;margin-top:24px;gap:12px;}
+.dos-confirm{text-align:center;padding:40px 0;}
+.dos-confirm .check{font-size:3rem;margin-bottom:16px;color:var(--green);}
+.dos-confirm h3{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:8px;}
+.dos-confirm p{color:var(--text2);max-width:380px;margin:0 auto 24px;line-height:1.5;}
+.client-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;max-height:280px;overflow-y:auto;}
+.client-row{padding:12px 16px;border:2px solid var(--border2);border-radius:8px;background:var(--bg2);cursor:pointer;transition:all .2s;}
+.client-row:hover,.client-row.selected{border-color:var(--gold);background:var(--gold3);}
+.client-row b{display:block;margin-bottom:2px;font-size:.9rem;}
+.client-row span{font-size:.8rem;color:var(--text2);}
 </style>
 </head>
 <body>
@@ -178,47 +208,7 @@ button{cursor:pointer;}
 </form>
 </div>
 
-<!-- POP-UP FORMULAIRE -->
-<div class="overlay hidden" id="overlay">
-  <form class="modal" id="intakeForm" novalidate>
-    <h2>Présentez votre entreprise</h2>
-    <div class="sub">Ces informations lancent la rencontre. Le stratège ne vous les redemandera pas.</div>
-
-    <div class="fg"><label>Nom de l'entreprise <i>*</i></label><input id="fCompany" maxlength="120" required></div>
-    <div class="fg"><label>Ce que vous cherchez <i>*</i></label>
-      <select id="fGoal" required>
-        <option value="">Choisissez…</option>
-        <option>Trouver plus de clients (leads)</option>
-        <option>Me faire connaître</option>
-        <option>Vendre plus</option>
-        <option>Analyser mes concurrents</option>
-        <option>Lancer un produit</option>
-        <option>Autre</option>
-      </select>
-    </div>
-    <div class="fg"><label>Vos besoins ou objectifs</label><textarea id="fObjectives" maxlength="1500" placeholder="Ex. : remplir mon agenda de rendez-vous d'ici l'été, rejoindre les PME de Lanaudière…"></textarea></div>
-    <div class="row">
-      <div class="fg"><label>Site web</label><input id="fWebsite" type="url" maxlength="300" placeholder="https://…"></div>
-      <div class="fg"><label>Page Facebook ou Instagram</label><input id="fSocial" maxlength="300" placeholder="Lien ou @compte"></div>
-    </div>
-    <div class="fg"><label>Description de votre produit ou service <i id="descStar">*</i></label>
-      <textarea id="fDescription" maxlength="3000" placeholder="Ce que vous vendez, à qui, ce qui vous distingue…"></textarea>
-      <div class="hint">Obligatoire si vous n'avez ni site ni page sociale.</div>
-    </div>
-    <div class="fg"><label>Images (jusqu'à 3)</label>
-      <div class="drop" id="drop">Ajoutez une photo de votre produit, logo ou vitrine</div>
-      <input type="file" id="fImages" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
-      <div class="thumbs" id="thumbs"></div>
-      <div class="hint">Elles aident le stratège à comprendre votre offre, même si la description est incomplète.</div>
-    </div>
-    <label class="consent"><input type="checkbox" id="fConsent"> J'accepte que Z12 Web Solutions conserve ces informations pour préparer mon diagnostic marketing. Je peux demander leur suppression à tout moment.</label>
-    <div class="err" id="formErr"></div>
-    <div class="actions">
-      <button type="button" class="btn btn-ghost" id="cancelBtn">Annuler</button>
-      <button type="submit" class="btn" id="submitBtn">Commencer la rencontre</button>
-    </div>
-  </form>
-</div>
+<!-- OLD INTAKE OVERLAY REMOVED — login flow handles entry -->
 
 <!-- DASHBOARD -->
 <section class="dashboard hidden" id="dashboard">
@@ -247,17 +237,126 @@ button{cursor:pointer;}
   <button class="btn" id="startChatBtn" style="margin-top:4px">Démarrer une stratégie</button>
 </section>
 
-<!-- STRATÈGE IA (chat) -->
-<section class="chat stratege-page hidden" id="stratege">
-  <div class="chat-head">
-    <div class="who"><b>Stratège MOS</b><span id="chatCompany"></span></div>
-    <button class="btn btn-ghost" id="newBtn" style="padding:8px 14px">Nouvelle rencontre</button>
+<!-- STRATÈGE IA — Dossier Wizard -->
+<section class="dossier-wizard hidden" id="stratege">
+  <!-- Stepper -->
+  <div class="dos-stepper">
+    <div class="dos-step-dot active" id="dot1">1</div>
+    <div class="dos-step-line"></div>
+    <div class="dos-step-dot" id="dot2">2</div>
+    <div class="dos-step-line"></div>
+    <div class="dos-step-dot" id="dot3">3</div>
+    <div class="dos-step-line"></div>
+    <div class="dos-step-dot" id="dot4">4</div>
   </div>
-  <div class="msgs" id="msgs"></div>
-  <form class="composer" id="composer">
-    <textarea id="input" maxlength="2000" placeholder="Votre réponse…"></textarea>
-    <button class="btn" id="sendBtn" type="submit">Envoyer</button>
-  </form>
+
+  <!-- Step 1: Nouveau ou existant -->
+  <div id="dosStep1">
+    <div class="dos-title">Nouveau mandat MOS</div>
+    <div class="dos-sub">Commencez par un dossier client pour alimenter tous les agents du pipeline.</div>
+    <div class="dos-choice">
+      <button class="dos-choice-btn" id="choiceNew" onclick="selectClient('new')">
+        <b>Nouveau client</b>
+        <span>Créez le dossier RAC client pour une nouvelle entreprise.</span>
+      </button>
+      <button class="dos-choice-btn" id="choiceExist" onclick="selectClient('exist')">
+        <b>Client existant</b>
+        <span>Sélectionnez un dossier déjà dans le système MOS.</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 2a: RAC Client form -->
+  <div id="dosStep2a" class="hidden">
+    <div class="dos-title">Dossier RAC client</div>
+    <div class="dos-sub">Ces informations sont mémorisées et consultées par chaque agent MOS à chaque mandat.</div>
+
+    <div class="dos-section-title">Identité</div>
+    <div class="fg"><label>Nom de l'entreprise <i>*</i></label><input id="dNom" maxlength="120" placeholder="Ex. : Atelier Lumino"></div>
+    <div class="fg"><label>Secteur d'activité</label><input id="dSecteur" maxlength="80" placeholder="Ex. : Restauration, Immobilier, E-commerce…"></div>
+    <div class="row">
+      <div class="fg"><label>Courriel contact</label><input id="dContactEmail" type="email" maxlength="120"></div>
+      <div class="fg"><label>Téléphone</label><input id="dContactTel" maxlength="30" placeholder="514-555-1234"></div>
+    </div>
+
+    <div class="dos-section-title">Présence en ligne</div>
+    <div class="fg"><label>Site web</label><input id="dSiteUrl" type="url" maxlength="300" placeholder="https://…"></div>
+    <div class="fg"><label>Réseaux sociaux</label><input id="dReseaux" maxlength="300" placeholder="@instagram, facebook.com/page, linkedin.com/in/…"></div>
+
+    <div class="dos-section-title">Activité</div>
+    <div class="fg"><label>Objectif principal</label><textarea id="dObjectif" maxlength="600" placeholder="Augmenter les ventes en ligne, générer des leads, se faire connaître…"></textarea></div>
+    <div class="fg"><label>Clientèle cible</label><textarea id="dClientele" maxlength="400" placeholder="PME québécoises, propriétaires 35-55 ans, parents de jeunes enfants…"></textarea></div>
+    <div class="fg"><label>Positionnement</label><textarea id="dPositionnement" maxlength="400" placeholder="Ce qui distingue l'entreprise de ses concurrents…"></textarea></div>
+    <div class="fg"><label>Concurrents principaux</label><input id="dConcurrents" maxlength="300" placeholder="Nom1, Nom2, Nom3…"></div>
+
+    <div class="dos-section-title">Marque</div>
+    <div class="row">
+      <div class="fg"><label>Nom de marque</label><input id="dMarqueNom" maxlength="80"></div>
+      <div class="fg"><label>Ton de communication</label><input id="dMarqueTon" maxlength="80" placeholder="Professionnel, décontracté, inspirant…"></div>
+    </div>
+    <div class="fg"><label>Valeurs de marque</label><input id="dMarqueValeurs" maxlength="200" placeholder="Innovation, proximité, excellence, authenticité…"></div>
+
+    <div class="dos-section-title">Produits / Services</div>
+    <div class="fg"><label>Description des offres</label><textarea id="dProduits" maxlength="800" placeholder="Fiche 1 : Consultation stratégique — 90 min — 350 $…"></textarea></div>
+
+    <div class="err" id="dosErr2a"></div>
+    <div class="dos-nav">
+      <button class="btn btn-ghost" onclick="goStep(1)">Retour</button>
+      <button class="btn" onclick="submitNewClient()">Enregistrer et continuer</button>
+    </div>
+  </div>
+
+  <!-- Step 2b: Existing client list -->
+  <div id="dosStep2b" class="hidden">
+    <div class="dos-title">Choisir un client</div>
+    <div class="dos-sub">Sélectionnez le dossier client pour ce nouveau mandat.</div>
+    <div class="client-list" id="clientList"></div>
+    <div class="dos-nav">
+      <button class="btn btn-ghost" onclick="goStep(1)">Retour</button>
+      <button class="btn" id="chooseClientBtn" disabled onclick="goStep(3)">Continuer</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Projet -->
+  <div id="dosStep3" class="hidden">
+    <div class="dos-title">Dossier projet</div>
+    <div class="dos-sub">Définissez le mandat confié au pipeline MOS.</div>
+
+    <div class="fg"><label>Nom du projet <i>*</i></label><input id="pNom" maxlength="120" placeholder="Ex. : Campagne printemps 2026"></div>
+    <div class="fg"><label>Mandat <i>*</i></label><textarea id="pMandat" maxlength="1200" placeholder="Produire 4 Reels Instagram par semaine pendant 8 semaines pour relancer les ventes de la gamme printemps…"></textarea></div>
+
+    <div class="dos-section-title">Type de projet</div>
+    <div class="dos-val-opts" id="dosValPType" style="flex-wrap:wrap">
+      <div class="dos-val-opt" onclick="selectPType(this,'video')"><b>Vidéo</b><span>Reels, YouTube, LinkedIn</span></div>
+      <div class="dos-val-opt" onclick="selectPType(this,'article')"><b>Article</b><span>Blog, LinkedIn post</span></div>
+      <div class="dos-val-opt" onclick="selectPType(this,'campagne')"><b>Campagne</b><span>Multi-format</span></div>
+      <div class="dos-val-opt" onclick="selectPType(this,'strategie')"><b>Stratégie</b><span>Positionnement</span></div>
+      <div class="dos-val-opt" onclick="selectPType(this,'image')"><b>Image</b><span>Visuels statiques</span></div>
+    </div>
+
+    <div class="dos-section-title">Mode de validation</div>
+    <div class="dos-val-opts" id="dosValMode">
+      <div class="dos-val-opt" onclick="selectValidation(this,'manuel')"><b>Manuel</b><span>Approbation à chaque étape</span></div>
+      <div class="dos-val-opt" onclick="selectValidation(this,'semi-auto')"><b>Semi-auto</b><span>Validation aux points clés</span></div>
+      <div class="dos-val-opt" onclick="selectValidation(this,'auto')"><b>Automatique</b><span>Pipeline complet sans interruption</span></div>
+    </div>
+
+    <div class="err" id="dosErr3"></div>
+    <div class="dos-nav">
+      <button class="btn btn-ghost" onclick="backFromStep3()">Retour</button>
+      <button class="btn" onclick="submitProject()">Lancer le mandat</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Confirmation -->
+  <div id="dosStep4" class="hidden">
+    <div class="dos-confirm">
+      <div class="check">✓</div>
+      <h3>Mandat reçu</h3>
+      <p id="dosConfirmText">Le dossier est prêt. Le pipeline MOS peut démarrer.</p>
+      <button class="btn" onclick="resetWizard();goStep(1)">Nouveau mandat</button>
+    </div>
+  </div>
 </section>
 
 <!-- PIPELINE VIDÉO -->
@@ -294,123 +393,28 @@ button{cursor:pointer;}
 <script>
 const $ = id => document.getElementById(id);
 const API = '/api/mos';
-let images = [];          // data URLs compressées
-let sessionId = null;
 
-// ---------- Pop-up ----------
-$('startBtn').onclick = () => { $('overlay').classList.remove('hidden'); $('fCompany').focus(); };
-$('cancelBtn').onclick = () => $('overlay').classList.add('hidden');
-$('drop').onclick = () => $('fImages').click();
-$('fImages').onchange = async e => {
-  for (const f of [...e.target.files]) {
-    if (images.length >= 3) break;
-    try { images.push(await compress(f)); } catch (_) {}
+// ---------- Auth helpers ----------
+function getToken() { try { return localStorage.getItem('mos_token') || ''; } catch (_) { return ''; } }
+async function authFetch(path, opts = {}) {
+  const token = getToken();
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  let r;
+  try { r = await fetch(API + path, { ...opts, headers }); }
+  catch (_) { throw new Error("Le serveur est injoignable. Réessayez dans un instant."); }
+  let j = null; try { j = await r.json(); } catch (_) {}
+  if (!r.ok || (j && j.success === false)) {
+    const m = (j && j.error) ? String(j.error) : ('Erreur ' + r.status);
+    throw new Error(m.charAt(0).toUpperCase() + m.slice(1));
   }
-  e.target.value = '';
-  renderThumbs();
-};
-function renderThumbs() {
-  $('thumbs').innerHTML = '';
-  images.forEach((src, i) => {
-    const d = document.createElement('div'); d.className = 'thumb';
-    const img = document.createElement('img'); img.src = src; d.appendChild(img);
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = '×';
-    b.onclick = () => { images.splice(i, 1); renderThumbs(); };
-    d.appendChild(b); $('thumbs').appendChild(d);
-  });
-  $('drop').classList.toggle('hidden', images.length >= 3);
+  return j;
 }
-// Réduit l'image à 1024 px max en JPEG pour limiter le poids envoyé
-function compress(file) {
-  return new Promise((resolve, reject) => {
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return reject();
-    const r = new FileReader();
-    r.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const s = Math.min(1, 1024 / Math.max(img.width, img.height));
-        const c = document.createElement('canvas');
-        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        resolve(c.toDataURL('image/jpeg', 0.8));
-      };
-      img.onerror = reject; img.src = r.result;
-    };
-    r.onerror = reject; r.readAsDataURL(file);
-  });
-}
+function authGet(path) { return authFetch(path, { method: 'GET' }); }
+function authPost(path, body) { return authFetch(path, { method: 'POST', body: JSON.stringify(body) }); }
 
-$('intakeForm').onsubmit = async e => {
-  e.preventDefault();
-  const data = {
-    company: $('fCompany').value.trim(), goal: $('fGoal').value, objectives: $('fObjectives').value.trim(),
-    website: $('fWebsite').value.trim(), social: $('fSocial').value.trim(), description: $('fDescription').value.trim(), images
-  };
-  const err = $('formErr');
-  if (data.website && !/^https?:\/\//.test(data.website)) data.website = 'https://' + data.website;
-  if (data.company.length < 2) return err.textContent = "Indiquez le nom de votre entreprise.";
-  if (!data.goal) return err.textContent = "Choisissez ce que vous cherchez.";
-  if (!data.website && !data.social && data.description.length < 20) return err.textContent = "Donnez un lien ou décrivez votre produit (20 caractères minimum).";
-  if (!$('fConsent').checked) return err.textContent = "Cochez la case de consentement pour continuer.";
-  err.textContent = '';
-  $('submitBtn').disabled = true; $('submitBtn').textContent = 'Analyse en cours…';
-  try {
-    const res = await post('/intake', data);
-    sessionId = res.session_id;
-    try { sessionStorage.setItem('mos_intake', JSON.stringify({ sessionId, company: data.company })); } catch (_) {}
-    openChat(data.company);
-    addMsg('ai', res.reply);
-  } catch (ex) {
-    err.textContent = ex.message;
-  } finally {
-    $('submitBtn').disabled = false; $('submitBtn').textContent = 'Commencer la rencontre';
-  }
-};
-
-// ---------- Chat ----------
-function openChat(company) {
-  $('overlay').classList.add('hidden'); $('hero').classList.add('hidden');
-  $('navbar').classList.remove('hidden');
-  window.history.pushState({}, '', '/stratege');
-  $('stratege').classList.remove('hidden');
-  $('chatCompany').textContent = company;
-  $('input').focus();
-}
-$('composer').onsubmit = async e => {
-  e.preventDefault();
-  const text = $('input').value.trim();
-  if (!text || !sessionId) return;
-  $('input').value = ''; addMsg('me', text);
-  const t = document.createElement('div'); t.className = 'typing'; t.textContent = 'Le stratège écrit'; $('msgs').appendChild(t); scroll();
-  $('sendBtn').disabled = true;
-  try { const res = await post('/chat', { session_id: sessionId, message: text }); addMsg('ai', res.reply); }
-  catch (ex) { addMsg('ai', ex.message, true); }
-  finally { t.remove(); $('sendBtn').disabled = false; $('input').focus(); }
-};
-$('input').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('composer').requestSubmit(); } };
-$('newBtn').onclick = () => { try { sessionStorage.removeItem('mos_intake'); } catch (_) {} window.location.href = '/dashboard'; };
-
-function addMsg(who, text, isErr) {
-  const d = document.createElement('div');
-  d.className = 'msg ' + who + (isErr ? ' err' : '');
-  d.innerHTML = who === 'ai' ? md(text) : esc(text).replace(/\n/g, '<br>');
-  $('msgs').appendChild(d); scroll();
-}
-function scroll() { $('msgs').scrollTop = $('msgs').scrollHeight; }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-// Markdown minimal et sûr : gras, listes, titres, retours de ligne
-function md(s) {
-  const lines = esc(s).split('\n'); let out = '', inList = false;
-  for (let l of lines) {
-    l = l.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^#{1,4}\s*(.+)$/, '<strong>$1</strong>');
-    const li = l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
-    if (li) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + li[1] + '</li>'; continue; }
-    if (inList) { out += '</ul>'; inList = false; }
-    out += l + '<br>';
-  }
-  if (inList) out += '</ul>';
-  return out.replace(/(<br>)+$/, '');
-}
+
 async function post(path, body) {
   let r;
   try { r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
@@ -423,14 +427,126 @@ async function post(path, body) {
   return j;
 }
 
+// ---------- Dossier Wizard ----------
+let dosClientId = null, dosPType = null, dosValidation = null, dosClientMode = null;
+
+function goStep(n) {
+  ['dosStep1','dosStep2a','dosStep2b','dosStep3','dosStep4'].forEach(id => {
+    const el = $(id); if (el) el.classList.add('hidden');
+  });
+  for (let i = 1; i <= 4; i++) {
+    const dot = $('dot' + i); if (!dot) continue;
+    dot.className = 'dos-step-dot' + (i < n ? ' done' : (i === n ? ' active' : ''));
+  }
+  if (n === 1) $('dosStep1').classList.remove('hidden');
+  else if (n === 2) {
+    if (dosClientMode === 'new') $('dosStep2a').classList.remove('hidden');
+    else { $('dosStep2b').classList.remove('hidden'); loadClients(); }
+  }
+  else if (n === 3) $('dosStep3').classList.remove('hidden');
+  else if (n === 4) $('dosStep4').classList.remove('hidden');
+}
+
+function selectClient(mode) {
+  dosClientMode = mode;
+  $('choiceNew').classList.toggle('selected', mode === 'new');
+  $('choiceExist').classList.toggle('selected', mode === 'exist');
+  setTimeout(() => goStep(2), 180);
+}
+
+function selectPType(el, type) {
+  document.querySelectorAll('#dosValPType .dos-val-opt').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected'); dosPType = type;
+}
+
+function selectValidation(el, mode) {
+  document.querySelectorAll('#dosValMode .dos-val-opt').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected'); dosValidation = mode;
+}
+
+function backFromStep3() { goStep(2); }
+
+function resetWizard() {
+  dosClientId = null; dosPType = null; dosValidation = null; dosClientMode = null;
+  document.querySelectorAll('.dos-choice-btn,.dos-val-opt').forEach(b => b.classList.remove('selected'));
+  ['dNom','dSecteur','dContactEmail','dContactTel','dSiteUrl','dReseaux','dObjectif','dClientele',
+   'dPositionnement','dConcurrents','dMarqueNom','dMarqueTon','dMarqueValeurs','dProduits','pNom','pMandat'
+  ].forEach(id => { const el = $(id); if (el) el.value = ''; });
+}
+
+async function loadClients() {
+  const list = $('clientList');
+  list.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px">Chargement…</div>';
+  try {
+    const data = await authGet('/clients');
+    const clients = data.clients || [];
+    if (!clients.length) {
+      list.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px">Aucun client trouvé. Créez un nouveau client.</div>';
+      return;
+    }
+    list.innerHTML = '';
+    clients.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'client-row';
+      row.innerHTML = `<b>${esc(c.nom)}</b><span>${esc(c.secteur||'')}${c.contact_email ? ' · '+esc(c.contact_email) : ''}</span>`;
+      row.onclick = () => {
+        document.querySelectorAll('.client-row').forEach(r => r.classList.remove('selected'));
+        row.classList.add('selected');
+        dosClientId = c.id;
+        $('chooseClientBtn').disabled = false;
+      };
+      list.appendChild(row);
+    });
+  } catch (ex) {
+    list.innerHTML = `<div style="color:var(--red);text-align:center;padding:20px">${esc(ex.message)}</div>`;
+  }
+}
+
+async function submitNewClient() {
+  const nom = $('dNom').value.trim();
+  const err = $('dosErr2a');
+  if (!nom) return void (err.textContent = "Le nom de l'entreprise est requis.");
+  err.textContent = '';
+  const body = {
+    nom, secteur: $('dSecteur').value.trim(), contact_email: $('dContactEmail').value.trim(),
+    contact_tel: $('dContactTel').value.trim(), site_url: $('dSiteUrl').value.trim(),
+    reseaux: $('dReseaux').value.trim(), objectif: $('dObjectif').value.trim(),
+    clientele: $('dClientele').value.trim(), positionnement: $('dPositionnement').value.trim(),
+    concurrents: $('dConcurrents').value.trim(), marque_nom: $('dMarqueNom').value.trim(),
+    marque_ton: $('dMarqueTon').value.trim(), marque_valeurs: $('dMarqueValeurs').value.trim(),
+    produits: $('dProduits').value.trim()
+  };
+  try {
+    const res = await authPost('/clients', body);
+    dosClientId = res.id;
+    goStep(3);
+  } catch (ex) { err.textContent = ex.message; }
+}
+
+async function submitProject() {
+  const nom = $('pNom').value.trim(), mandat = $('pMandat').value.trim();
+  const err = $('dosErr3');
+  if (!nom) return void (err.textContent = "Le nom du projet est requis.");
+  if (!mandat) return void (err.textContent = "Le mandat est requis.");
+  if (!dosPType) return void (err.textContent = "Choisissez un type de projet.");
+  if (!dosValidation) return void (err.textContent = "Choisissez un mode de validation.");
+  err.textContent = '';
+  try {
+    await authPost(`/clients/${dosClientId}/projects`, { nom, type: dosPType, mandat, validation_mode: dosValidation });
+    $('dosConfirmText').textContent = `Le projet "${nom}" a été créé. Le pipeline MOS est prêt à démarrer.`;
+    goStep(4);
+  } catch (ex) { err.textContent = ex.message; }
+}
+
 // ---------- Login ----------
+$('startBtn').onclick = () => { $('loginOverlay').classList.remove('hidden'); $('lEmail').focus(); };
 $('loginBtn').onclick = () => { $('loginOverlay').classList.remove('hidden'); $('lEmail').focus(); };
 $('loginCancelBtn').onclick = () => $('loginOverlay').classList.add('hidden');
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
   const em = $('lEmail').value.trim(), pw = $('lPassword').value, err = $('loginErr');
-  if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return err.textContent = 'Courriel invalide.';
-  if (pw.length < 6) return err.textContent = 'Mot de passe requis.';
+  if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return void (err.textContent = 'Courriel invalide.');
+  if (pw.length < 6) return void (err.textContent = 'Mot de passe requis.');
   err.textContent = '';
   $('loginSubmitBtn').disabled = true; $('loginSubmitBtn').textContent = 'Connexion…';
   try {
@@ -446,7 +562,7 @@ $('loginForm').onsubmit = async e => {
   const path = window.location.pathname;
   const AUTH_PAGES = { '/dashboard': 'dashboard', '/stratege': 'stratege', '/pipeline': 'pipeline', '/automatisations': 'automatisations' };
   const sectionId = AUTH_PAGES[path];
-  if (!sectionId) return; // show hero
+  if (!sectionId) return;
 
   let token = '';
   try { token = localStorage.getItem('mos_token') || ''; } catch (_) {}
@@ -456,12 +572,10 @@ $('loginForm').onsubmit = async e => {
   $('navbar').classList.remove('hidden');
   $(sectionId).classList.remove('hidden');
 
-  // Active nav link
   document.querySelectorAll('.nav-link').forEach(a => {
     a.classList.toggle('active', a.dataset.page === sectionId);
   });
 
-  // Decode email
   let email = '';
   try {
     const decoded = atob(token);
@@ -474,13 +588,7 @@ $('loginForm').onsubmit = async e => {
     if ($('navEmail')) $('navEmail').textContent = email;
   }
 
-  // Restore chat session if on /stratege
-  if (sectionId === 'stratege') {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('mos_intake') || '{}');
-      if (saved.sessionId) { sessionId = saved.sessionId; $('chatCompany').textContent = saved.company || ''; }
-    } catch (_) {}
-  }
+  if (sectionId === 'stratege') goStep(1);
 })();
 
 function doLogout() {
