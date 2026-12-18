@@ -470,17 +470,21 @@ button{cursor:pointer;}
   <div class="settings-block">
     <div class="settings-block-title">Connexions IA</div>
     <div class="ai-cards">
-      <div class="ai-card" id="claudeCard">
-        <div class="ai-card-head"><div class="ai-status" id="claudeStatus"></div> Claude (Anthropic)</div>
-        <input class="ai-key-input" id="claudeKey" type="password" placeholder="sk-ant-api03-…" autocomplete="off">
-        <button class="btn btn-sm" onclick="saveAIKey('claude')">Connecter</button>
-        <div id="claudeMsg" style="font-size:.78rem;min-height:1.2em;margin-top:8px;color:var(--green)"></div>
+      <div class="ai-card connected" id="claudeCard">
+        <div class="ai-card-head"><div class="ai-status on" id="claudeStatus"></div> Claude (Anthropic)</div>
+        <div style="font-size:.82rem;color:var(--text2);margin-bottom:10px;">Plan d'abonnement personnel</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:.75rem;background:rgba(62,207,142,.12);color:var(--green);border-radius:20px;padding:3px 10px;font-weight:600;">● Actif</span>
+          <span style="font-size:.75rem;color:var(--text2);">claude.ai</span>
+        </div>
       </div>
-      <div class="ai-card" id="openaiCard">
-        <div class="ai-card-head"><div class="ai-status" id="openaiStatus"></div> ChatGPT (OpenAI)</div>
-        <input class="ai-key-input" id="openaiKey" type="password" placeholder="sk-proj-…" autocomplete="off">
-        <button class="btn btn-sm" onclick="saveAIKey('openai')">Connecter</button>
-        <div id="openaiMsg" style="font-size:.78rem;min-height:1.2em;margin-top:8px;color:var(--green)"></div>
+      <div class="ai-card connected" id="openaiCard">
+        <div class="ai-card-head"><div class="ai-status on" id="openaiStatus"></div> ChatGPT (OpenAI)</div>
+        <div style="font-size:.82rem;color:var(--text2);margin-bottom:10px;">Plan d'abonnement personnel</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:.75rem;background:rgba(62,207,142,.12);color:var(--green);border-radius:20px;padding:3px 10px;font-weight:600;">● Actif</span>
+          <span style="font-size:.75rem;color:var(--text2);">chatgpt.com</span>
+        </div>
       </div>
     </div>
   </div>
@@ -608,10 +612,7 @@ function renderEquipe() {
 
 // ── Paramètres page ──────────────────────────────────────────────────
 function renderParametres() {
-  try {
-    if (JSON.parse(localStorage.getItem('mos_conn_claude')||'false')) { $('claudeCard').classList.add('connected'); $('claudeStatus').classList.add('on'); }
-    if (JSON.parse(localStorage.getItem('mos_conn_openai')||'false')) { $('openaiCard').classList.add('connected'); $('openaiStatus').classList.add('on'); }
-  } catch (_) {}
+  // Connexions IA gérées via plan d'abonnement — statut toujours actif
   const table = $('agentConfigTable'); if (!table) return;
   table.innerHTML = '';
   getAgents().forEach(ag => {
@@ -645,13 +646,6 @@ function setAgentModel(id, model) {
 function removeAgent(id) {
   if (!confirm('Supprimer cet agent ?')) return;
   saveAgents(getAgents().filter(a => a.id !== id)); renderParametres(); renderEquipe();
-}
-function saveAIKey(provider) {
-  const inp = $(provider === 'claude' ? 'claudeKey' : 'openaiKey');
-  if (!inp || !inp.value.trim()) return;
-  try { localStorage.setItem('mos_conn_' + provider, 'true'); } catch (_) {}
-  if (provider === 'claude') { $('claudeCard').classList.add('connected'); $('claudeStatus').classList.add('on'); flashHint('claudeMsg','Clé mémorisée localement ✓'); }
-  else { $('openaiCard').classList.add('connected'); $('openaiStatus').classList.add('on'); flashHint('openaiMsg','Clé mémorisée localement ✓'); }
 }
 function flashHint(id, msg) { const el=$(id); if(!el) return; el.textContent=msg; setTimeout(()=>{el.textContent='';},3000); }
 
