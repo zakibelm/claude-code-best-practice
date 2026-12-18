@@ -110,7 +110,7 @@ button{cursor:pointer;}
 <form class="modal" id="loginForm" novalidate style="max-width:400px">
 <h2>Connexion</h2>
 <div class="sub">Accédez à votre espace MOS.</div>
-<div class="fg"><label>Utilisateur <i>*</i></label><input id="lEmail" type="text" autocomplete="username" required></div>
+<div class="fg"><label>Courriel <i>*</i></label><input id="lEmail" type="email" autocomplete="email" required></div>
 <div class="fg"><label>Mot de passe <i>*</i></label><input id="lPassword" type="password" autocomplete="current-password" required></div>
 <div class="err" id="loginErr"></div>
 <div class="actions">
@@ -310,7 +310,7 @@ $('loginCancelBtn').onclick = () => $('loginOverlay').classList.add('hidden');
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
   const em = $('lEmail').value.trim(), pw = $('lPassword').value, err = $('loginErr');
-  if (!em) return err.textContent = 'Utilisateur requis.';
+  if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return err.textContent = 'Courriel invalide.';
   if (pw.length < 6) return err.textContent = 'Mot de passe requis.';
   err.textContent = '';
   $('loginSubmitBtn').disabled = true; $('loginSubmitBtn').textContent = 'Connexion…';
