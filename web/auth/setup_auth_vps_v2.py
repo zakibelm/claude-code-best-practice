@@ -381,6 +381,24 @@ class Handler(BaseHTTPRequestHandler):
             con.close()
             self.send_json(200, {"lessons": rows}); return
 
+        # --- ALL PROJECTS (across all clients) ---
+        if path == '/api/mos/projects':
+            email = self.auth_header()
+            if not email:
+                self.send_json(401, {"error": "Non autorisé"}); return
+            con = sqlite3.connect(DB)
+            cur = con.cursor()
+            cur.execute("""
+                SELECT p.*, c.nom as client_nom
+                FROM projects p
+                JOIN clients c ON p.client_id = c.id
+                WHERE p.email=?
+                ORDER BY p.created_at DESC
+            """, (email,))
+            rows = [row_to_dict(cur, r) for r in cur.fetchall()]
+            con.close()
+            self.send_json(200, rows); return
+
         self.send_json(404, {"error": "Route non trouvée"})
 
     def do_PUT(self):
@@ -408,6 +426,29 @@ class Handler(BaseHTTPRequestHandler):
             con.commit()
             cur = con.cursor()
             cur.execute("SELECT * FROM clients WHERE id=?", (client_id,))
+            row = cur.fetchone()
+            con.close()
+            self.send_json(200, row_to_dict(cur, row) if row else {"ok": True}); return
+
+        # --- UPDATE PROJECT STATUS ---
+        m = re.match(r'^/api/mos/projects/([^/]+)$', path)
+        if m:
+            email = self.auth_header()
+            if not email:
+                self.send_json(401, {"error": "Non autorisé"}); return
+            project_id = m.group(1)
+            data = self.read_body()
+            allowed = ['nom', 'type', 'mandat', 'validation_mode', 'statut']
+            updates = {k: v for k, v in data.items() if k in allowed}
+            if not updates:
+                self.send_json(400, {"error": "Aucun champ valide"}); return
+            sets = ', '.join(f"{k}=?" for k in updates)
+            vals = list(updates.values()) + [int(time.time()), project_id, email]
+            con = sqlite3.connect(DB)
+            con.execute(f"UPDATE projects SET {sets}, updated_at=? WHERE id=? AND email=?", vals)
+            con.commit()
+            cur = con.cursor()
+            cur.execute("SELECT * FROM projects WHERE id=?", (project_id,))
             row = cur.fetchone()
             con.close()
             self.send_json(200, row_to_dict(cur, row) if row else {"ok": True}); return
