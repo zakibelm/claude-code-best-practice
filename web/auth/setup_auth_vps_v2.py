@@ -92,6 +92,32 @@ def init_db():
         tags TEXT,
         created_at INTEGER DEFAULT (strftime('%s','now'))
     )""")
+    con.execute("""CREATE TABLE IF NOT EXISTS workflow_runs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        project_id TEXT,
+        client_id TEXT,
+        client_type TEXT,
+        project_type TEXT,
+        agents_sequence TEXT,
+        validation_mode TEXT,
+        steps TEXT,
+        outcome TEXT,
+        quality_score INTEGER,
+        duration_minutes INTEGER,
+        notes TEXT,
+        created_at INTEGER DEFAULT (strftime('%s','now'))
+    )""")
+    con.execute("""CREATE TABLE IF NOT EXISTS workflow_lessons (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        lesson_type TEXT,
+        context TEXT,
+        lesson TEXT,
+        source_run_ids TEXT,
+        validated INTEGER DEFAULT 0,
+        applied_count INTEGER DEFAULT 0,
+        created_at INTEGER DEFAULT (strftime('%s','now')),
+        validated_at INTEGER
+    )""")
     con.commit()
     con.close()
 
@@ -216,6 +242,41 @@ class Handler(BaseHTTPRequestHandler):
             con.close()
             self.send_json(201, {"ok": True}); return
 
+        # --- LOG WORKFLOW RUN ---
+        if path == '/api/mos/workflow-runs':
+            email = self.auth_header()
+            if not email:
+                self.send_json(401, {"error": "Non autorisé"}); return
+            data = self.read_body()
+            con = sqlite3.connect(DB)
+            con.execute(
+                "INSERT INTO workflow_runs (project_id, client_id, client_type, project_type, agents_sequence, validation_mode, steps, outcome, quality_score, duration_minutes, notes) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (data.get('project_id'), data.get('client_id'), data.get('client_type'),
+                 data.get('project_type'), json.dumps(data.get('agents_sequence', [])),
+                 data.get('validation_mode'), json.dumps(data.get('steps', [])),
+                 data.get('outcome', 'completed'), data.get('quality_score'),
+                 data.get('duration_minutes'), data.get('notes', ''))
+            )
+            con.commit()
+            con.close()
+            self.send_json(201, {"ok": True}); return
+
+        # --- CREATE LESSON ---
+        if path == '/api/mos/lessons':
+            email = self.auth_header()
+            if not email:
+                self.send_json(401, {"error": "Non autorisé"}); return
+            data = self.read_body()
+            con = sqlite3.connect(DB)
+            con.execute(
+                "INSERT INTO workflow_lessons (lesson_type, context, lesson, source_run_ids) VALUES (?,?,?,?)",
+                (data.get('lesson_type', 'general'), data.get('context', ''),
+                 data.get('lesson', ''), json.dumps(data.get('source_run_ids', [])))
+            )
+            con.commit()
+            con.close()
+            self.send_json(201, {"ok": True}); return
+
         self.send_json(404, {"error": "Route non trouvée"})
 
     def do_GET(self):
@@ -280,6 +341,46 @@ class Handler(BaseHTTPRequestHandler):
             con.close()
             self.send_json(200, rows); return
 
+        # --- SIMILAR WORKFLOW RUNS (for orchestrator context) ---
+        if path.startswith('/api/mos/workflow-runs'):
+            email = self.auth_header()
+            if not email:
+                self.send_json(401, {"error": "Non autorisé"}); return
+            from urllib.parse import urlparse, parse_qs
+            qs = parse_qs(urlparse(self.path).query)
+            client_type = (qs.get('client_type', [''])[0] or '').strip()
+            project_type = (qs.get('project_type', [''])[0] or '').strip()
+            con = sqlite3.connect(DB)
+            cur = con.cursor()
+            if client_type and project_type:
+                cur.execute("SELECT * FROM workflow_runs WHERE client_type=? AND project_type=? ORDER BY quality_score DESC, created_at DESC LIMIT 5",
+                            (client_type, project_type))
+            elif client_type:
+                cur.execute("SELECT * FROM workflow_runs WHERE client_type=? ORDER BY quality_score DESC, created_at DESC LIMIT 5", (client_type,))
+            else:
+                cur.execute("SELECT * FROM workflow_runs ORDER BY quality_score DESC, created_at DESC LIMIT 10")
+            rows = [row_to_dict(cur, r) for r in cur.fetchall()]
+            con.close()
+            self.send_json(200, {"runs": rows}); return
+
+        # --- LESSONS ---
+        if path == '/api/mos/lessons':
+            email = self.auth_header()
+            if not email:
+                self.send_json(401, {"error": "Non autorisé"}); return
+            from urllib.parse import urlparse, parse_qs
+            qs = parse_qs(urlparse(self.path).query)
+            validated_only = qs.get('validated', ['0'])[0] == '1'
+            con = sqlite3.connect(DB)
+            cur = con.cursor()
+            if validated_only:
+                cur.execute("SELECT * FROM workflow_lessons WHERE validated=1 ORDER BY applied_count DESC, created_at DESC")
+            else:
+                cur.execute("SELECT * FROM workflow_lessons ORDER BY created_at DESC")
+            rows = [row_to_dict(cur, r) for r in cur.fetchall()]
+            con.close()
+            self.send_json(200, {"lessons": rows}); return
+
         self.send_json(404, {"error": "Route non trouvée"})
 
     def do_PUT(self):
@@ -307,6 +408,29 @@ class Handler(BaseHTTPRequestHandler):
             con.commit()
             cur = con.cursor()
             cur.execute("SELECT * FROM clients WHERE id=?", (client_id,))
+            row = cur.fetchone()
+            con.close()
+            self.send_json(200, row_to_dict(cur, row) if row else {"ok": True}); return
+
+        # --- VALIDATE LESSON ---
+        m = re.match(r'^/api/mos/lessons/(\d+)$', path)
+        if m:
+            email = self.auth_header()
+            if not email:
+                self.send_json(401, {"error": "Non autorisé"}); return
+            lesson_id = m.group(1)
+            data = self.read_body()
+            con = sqlite3.connect(DB)
+            if data.get('validated'):
+                con.execute("UPDATE workflow_lessons SET validated=1, validated_at=? WHERE id=?",
+                            (int(time.time()), lesson_id))
+            if 'lesson' in data:
+                con.execute("UPDATE workflow_lessons SET lesson=? WHERE id=?",
+                            (data['lesson'], lesson_id))
+            con.execute("UPDATE workflow_lessons SET applied_count=applied_count+1 WHERE id=?", (lesson_id,))
+            con.commit()
+            cur = con.cursor()
+            cur.execute("SELECT * FROM workflow_lessons WHERE id=?", (lesson_id,))
             row = cur.fetchone()
             con.close()
             self.send_json(200, row_to_dict(cur, row) if row else {"ok": True}); return
