@@ -3,7 +3,7 @@
 # Adds /api/mos/login proxy_pass block to moz.z12.agency nginx config
 import subprocess, sys, os
 
-CONF = '/etc/nginx/sites-available/moz.z12.agency'
+CONF = '/etc/nginx/sites-available/mos.z12.agency'
 PROXY_BLOCK = """
     location /api/mos/login {
         proxy_pass http://127.0.0.1:5679;
