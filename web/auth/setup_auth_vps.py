@@ -81,10 +81,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 
+class ReusableHTTPServer(HTTPServer):
+    allow_reuse_address = True
+
 if __name__ == "__main__":
     init_db()
     print("MOS Auth listening on :5679")
-    HTTPServer(("127.0.0.1", 5679), Handler).serve_forever()
+    ReusableHTTPServer(("127.0.0.1", 5679), Handler).serve_forever()
 ''')
 print('PY:OK')
 
@@ -104,6 +107,8 @@ open('/etc/systemd/system/mos-auth.service', 'w').write(
 )
 subprocess.run(['systemctl', 'daemon-reload'])
 subprocess.run(['systemctl', 'enable', 'mos-auth'])
+subprocess.run(['fuser', '-k', '5679/tcp'], capture_output=True)
+subprocess.run(['systemctl', 'reset-failed', 'mos-auth'], capture_output=True)
 subprocess.run(['systemctl', 'restart', 'mos-auth'])
 time.sleep(2)
 r = subprocess.run(['systemctl', 'is-active', 'mos-auth'], capture_output=True, text=True)
