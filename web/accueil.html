@@ -159,6 +159,62 @@ button{cursor:pointer;}
 .client-row:hover,.client-row.selected{border-color:var(--gold);background:var(--gold3);}
 .client-row b{display:block;margin-bottom:2px;font-size:.9rem;}
 .client-row span{font-size:.8rem;color:var(--text2);}
+
+/* ── Équipe ─────────────────────────────────── */
+.equipe-page{min-height:100vh;padding:80px 24px 40px;max-width:1100px;margin:0 auto;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin:32px 0 20px;}
+.team-card{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:24px;transition:border-color .2s;position:relative;overflow:hidden;}
+.team-card:hover{border-color:var(--gold);}
+.team-card-stripe{position:absolute;top:0;left:0;width:3px;height:100%;}
+.team-card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.team-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.team-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);}
+.team-role{font-size:.7rem;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+.team-desc{font-size:.82rem;color:var(--text2);line-height:1.5;margin-bottom:14px;}
+.team-badges{display:flex;gap:6px;flex-wrap:wrap;}
+.badge{font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.04em;white-space:nowrap;}
+.badge-claude{background:rgba(201,168,76,.12);color:#C9A84C;border:1px solid rgba(201,168,76,.25);}
+.badge-chatgpt{background:rgba(16,163,127,.12);color:#10a37f;border:1px solid rgba(16,163,127,.25);}
+.badge-model{background:var(--bg3);color:var(--text3);border:1px solid var(--border);}
+
+/* ── Paramètres ─────────────────────────────── */
+.parametres-page{min-height:100vh;padding:80px 24px 40px;max-width:860px;margin:0 auto;}
+.settings-block{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.settings-block-title{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:20px;}
+.ai-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:580px){.ai-cards{grid-template-columns:1fr;}}
+.ai-card{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:18px;transition:border-color .2s;}
+.ai-card.connected{border-color:var(--green);}
+.ai-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:.88rem;font-weight:600;}
+.ai-status{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:background .2s;flex-shrink:0;}
+.ai-status.on{background:var(--green);}
+.ai-key-input{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:9px 12px;color:var(--text);font-size:.82rem;font-family:monospace;outline:none;box-sizing:border-box;margin-bottom:10px;}
+.ai-key-input:focus{border-color:var(--gold);}
+.ai-key-input::placeholder{color:var(--text3);}
+.acrow{display:grid;grid-template-columns:14px 1fr auto auto 24px;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--border);}
+.acrow:last-child{border-bottom:none;}
+@media(max-width:650px){.acrow{grid-template-columns:14px 1fr auto;}.acrow-models{display:none;}.acrow-rm{display:none;}}
+.acrow-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.acrow-name{font-size:.87rem;font-weight:500;}
+.acrow-role{font-size:.73rem;color:var(--text2);margin-top:1px;}
+.acrow-ai{display:flex;gap:4px;}
+.acrow-ai-btn{font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;transition:all .2s;}
+.acrow-ai-btn.active-claude{background:rgba(201,168,76,.15);color:#C9A84C;border-color:rgba(201,168,76,.4);}
+.acrow-ai-btn.active-chatgpt{background:rgba(16,163,127,.15);color:#10a37f;border-color:rgba(16,163,127,.4);}
+.acrow-models select{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;cursor:pointer;width:170px;}
+.acrow-models select:focus{border-color:var(--gold);}
+.acrow-rm{background:transparent;border:none;color:var(--text3);font-size:.75rem;cursor:pointer;padding:4px;}
+.acrow-rm:hover{color:var(--red);}
+.add-agent-row{display:flex;align-items:center;gap:10px;padding:12px 8px;color:var(--text2);font-size:.85rem;cursor:pointer;border:2px dashed transparent;border-radius:8px;transition:all .2s;margin-top:4px;}
+.add-agent-row:hover{border-color:var(--border2);color:var(--gold);}
+.settings-save-hint{font-size:.78rem;color:var(--green);margin-top:10px;min-height:1em;}
+.btn-sm{padding:7px 16px;font-size:.8rem;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.hidden{display:none;}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:28px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);margin-bottom:20px;}
+.color-swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:border-color .2s;flex-shrink:0;}
+.color-swatch.selected{border-color:#fff;}
 </style>
 </head>
 <body>
@@ -171,6 +227,8 @@ button{cursor:pointer;}
     <a href="/stratege" class="nav-link" data-page="stratege">Stratège IA</a>
     <a href="/pipeline" class="nav-link" data-page="pipeline">Pipeline Vidéo</a>
     <a href="/automatisations" class="nav-link" data-page="automatisations">Automatisations</a>
+    <a href="/equipe" class="nav-link" data-page="equipe">Équipe</a>
+    <a href="/parametres" class="nav-link" data-page="parametres">Paramètres</a>
   </div>
   <div class="nav-right">
     <span class="nav-email" id="navEmail"></span>
@@ -390,9 +448,248 @@ button{cursor:pointer;}
   </div>
 </section>
 
+<!-- ══ ÉQUIPE ════════════════════════════════════════════════════════ -->
+<section class="equipe-page hidden" id="equipe">
+  <div class="page-head">
+    <div class="tagline">Équipe MOS</div>
+    <h2>Votre équipe d'<span style="color:var(--gold)">agents IA</span></h2>
+    <p>8 agents spécialisés coordonnés par l'Orchestrateur pour produire du contenu vidéo de haute qualité.</p>
+  </div>
+  <div class="team-grid" id="teamGrid"></div>
+  <a href="/parametres" onclick="navigate('/parametres');return false;" class="btn btn-ghost" style="text-decoration:none">Configurer les agents →</a>
+</section>
+
+<!-- ══ PARAMÈTRES ════════════════════════════════════════════════════ -->
+<section class="parametres-page hidden" id="parametres">
+  <div class="page-head">
+    <div class="tagline">Paramètres</div>
+    <h2>Connexions & <span style="color:var(--gold)">Modèles</span></h2>
+    <p>Connectez vos APIs et choisissez le modèle de chaque agent selon ses besoins réels.</p>
+  </div>
+
+  <div class="settings-block">
+    <div class="settings-block-title">Connexions IA</div>
+    <div class="ai-cards">
+      <div class="ai-card" id="claudeCard">
+        <div class="ai-card-head"><div class="ai-status" id="claudeStatus"></div> Claude (Anthropic)</div>
+        <input class="ai-key-input" id="claudeKey" type="password" placeholder="sk-ant-api03-…" autocomplete="off">
+        <button class="btn btn-sm" onclick="saveAIKey('claude')">Connecter</button>
+        <div id="claudeMsg" style="font-size:.78rem;min-height:1.2em;margin-top:8px;color:var(--green)"></div>
+      </div>
+      <div class="ai-card" id="openaiCard">
+        <div class="ai-card-head"><div class="ai-status" id="openaiStatus"></div> ChatGPT (OpenAI)</div>
+        <input class="ai-key-input" id="openaiKey" type="password" placeholder="sk-proj-…" autocomplete="off">
+        <button class="btn btn-sm" onclick="saveAIKey('openai')">Connecter</button>
+        <div id="openaiMsg" style="font-size:.78rem;min-height:1.2em;margin-top:8px;color:var(--green)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <div class="settings-block-title">Configuration des agents</div>
+    <div class="agent-config-table" id="agentConfigTable"></div>
+    <div class="add-agent-row" onclick="openAddAgent()"><span style="font-size:1.2rem">＋</span> Ajouter un agent</div>
+    <div class="settings-save-hint" id="agentSaveHint"></div>
+  </div>
+</section>
+
+<!-- ══ MODAL : Nouvel agent ══════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="addAgentModal">
+  <div class="modal-box">
+    <div class="modal-title">Nouvel agent</div>
+    <div class="fg"><label>Nom de l'agent <span style="color:var(--red)">*</span></label><input id="naName" maxlength="60" placeholder="Ex. : Vidéaste"></div>
+    <div class="fg"><label>Rôle</label><input id="naRole" maxlength="80" placeholder="Ex. : Production vidéo"></div>
+    <div class="fg"><label>Description</label><textarea id="naDesc" maxlength="300" style="height:70px;resize:vertical" placeholder="Ce que cet agent fait dans le pipeline…"></textarea></div>
+    <div class="row">
+      <div class="fg"><label>IA</label><select id="naAI" onchange="updateNaModels()"><option value="claude">Claude (Anthropic)</option><option value="chatgpt">ChatGPT (OpenAI)</option></select></div>
+      <div class="fg"><label>Modèle</label><select id="naModel"></select></div>
+    </div>
+    <div class="fg">
+      <label>Couleur</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px" id="naColorPicker"></div>
+    </div>
+    <div style="font-size:.78rem;color:var(--red);min-height:1.2em;margin:8px 0" id="naErr"></div>
+    <div class="actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px">
+      <button class="btn btn-ghost" onclick="closeAddAgent()">Annuler</button>
+      <button class="btn" onclick="submitNewAgent()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const $ = id => document.getElementById(id);
 const API = '/api/mos';
+
+// ── MOS Agents data ──────────────────────────────────────────────────
+const CLAUDE_MODELS = [
+  { id:'claude-opus-5-5', name:'Opus 5.5 (Max)' },
+  { id:'claude-sonnet-5-5', name:'Sonnet 5.5' },
+  { id:'claude-haiku-5-5', name:'Haiku 5.5 (Rapide)' },
+  { id:'claude-sonnet-4-6', name:'Sonnet 4.6' },
+  { id:'claude-opus-4', name:'Opus 4' },
+];
+const OPENAI_MODELS = [
+  { id:'gpt-4o', name:'GPT-4o' },
+  { id:'gpt-4o-mini', name:'GPT-4o Mini (Éco)' },
+  { id:'o3', name:'o3' },
+  { id:'o3-mini', name:'o3-mini' },
+  { id:'o1', name:'o1' },
+  { id:'gpt-4-turbo', name:'GPT-4 Turbo' },
+];
+const AGENT_COLORS = ['#C9A84C','#4096ff','#9b59b6','#3ECF8E','#ff7c43','#00d4ff','#e040fb','#ff4757','#ff6b81'];
+
+const DEFAULT_AGENTS = [
+  { id:'orchestrateur', name:'Orchestrateur', role:'CEO du Pipeline',
+    desc:'Coordonne les 7 agents, gère les 3 modes de validation et applique le protocole prise en main.',
+    ai:'claude', model:'claude-opus-5-5', color:'#C9A84C', emoji:'🎯' },
+  { id:'chercheur', name:'Chercheur', role:'Agent Reach',
+    desc:'Consulte le dossier RAC client en premier, comble les lacunes via recherche web, puis met à jour le dossier.',
+    ai:'claude', model:'claude-sonnet-5-5', color:'#4096ff', emoji:'🔍' },
+  { id:'analyste', name:'Analyste', role:'Métriques & ADN Vidéo',
+    desc:"Analyse les performances (vues, engagement, watch time) et extrait l'ADN structurel des vidéos tendance via FFmpeg et Whisper.",
+    ai:'claude', model:'claude-sonnet-5-5', color:'#4096ff', emoji:'📊' },
+  { id:'stratege', name:'Stratège', role:'Stratégie de contenu',
+    desc:'Élabore la stratégie à partir du dossier RAC et du rapport de recherche. Produit le brief créatif.',
+    ai:'chatgpt', model:'gpt-4o', color:'#9b59b6', emoji:'♟️' },
+  { id:'marketer', name:'Marketer SEO', role:'SEO & Référencement GEO',
+    desc:'Optimise le contenu pour les moteurs de recherche et la recherche géographique locale.',
+    ai:'claude', model:'claude-sonnet-5-5', color:'#3ECF8E', emoji:'🌐' },
+  { id:'copywriter', name:'Copywriter', role:'Rédaction marketing',
+    desc:'Rédige les captions, scripts de voix off, descriptions et contenu textuel selon le ton de marque.',
+    ai:'chatgpt', model:'gpt-4o', color:'#ff7c43', emoji:'✍️' },
+  { id:'scenariste', name:'Scénariste', role:'Scénario & Storyboard',
+    desc:'Conçoit les scripts vidéo complets, les storyboards textuels et visuels (images IA) et les directions de jeu.',
+    ai:'claude', model:'claude-sonnet-5-5', color:'#00d4ff', emoji:'🎬' },
+  { id:'directeur', name:'Directeur artistique', role:'Validation créative',
+    desc:'Valide le storyboard côté style et marque, produit les prompts visuels IA et vérifie la cohérence du rendu final.',
+    ai:'chatgpt', model:'gpt-4o', color:'#e040fb', emoji:'🎨' },
+];
+
+function esc(s) { const d=document.createElement('div'); d.textContent=String(s||''); return d.innerHTML; }
+
+function getAgents() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mos_agents') || 'null');
+    if (saved && Array.isArray(saved)) {
+      const merged = DEFAULT_AGENTS.map(d => { const s = saved.find(a => a.id === d.id); return s ? {...d,...s} : d; });
+      saved.filter(a => !DEFAULT_AGENTS.find(d => d.id === a.id)).forEach(a => merged.push(a));
+      return merged;
+    }
+  } catch (_) {}
+  return DEFAULT_AGENTS.map(a => ({...a}));
+}
+function saveAgents(agents) { try { localStorage.setItem('mos_agents', JSON.stringify(agents)); } catch (_) {} }
+function modelsForAI(ai) { return ai === 'claude' ? CLAUDE_MODELS : OPENAI_MODELS; }
+
+// ── Équipe page ──────────────────────────────────────────────────────
+function renderEquipe() {
+  const grid = $('teamGrid'); if (!grid) return;
+  grid.innerHTML = '';
+  getAgents().forEach(ag => {
+    const aiLabel = ag.ai === 'claude' ? 'Claude' : 'ChatGPT';
+    const aiClass = ag.ai === 'claude' ? 'badge-claude' : 'badge-chatgpt';
+    const modelObj = [...CLAUDE_MODELS, ...OPENAI_MODELS].find(m => m.id === ag.model);
+    const card = document.createElement('div');
+    card.className = 'team-card';
+    card.innerHTML =
+      `<div class="team-card-stripe" style="background:${esc(ag.color)}"></div>
+       <div class="team-card-top">
+         <div class="team-avatar" style="background:${esc(ag.color)}22;color:${esc(ag.color)}">${esc(ag.emoji||'🤖')}</div>
+         <div><div class="team-name">${esc(ag.name)}</div><div class="team-role">${esc(ag.role)}</div></div>
+       </div>
+       <div class="team-desc">${esc(ag.desc)}</div>
+       <div class="team-badges">
+         <span class="badge ${aiClass}">${esc(aiLabel)}</span>
+         <span class="badge badge-model">${esc(modelObj ? modelObj.name : ag.model)}</span>
+       </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ── Paramètres page ──────────────────────────────────────────────────
+function renderParametres() {
+  try {
+    if (JSON.parse(localStorage.getItem('mos_conn_claude')||'false')) { $('claudeCard').classList.add('connected'); $('claudeStatus').classList.add('on'); }
+    if (JSON.parse(localStorage.getItem('mos_conn_openai')||'false')) { $('openaiCard').classList.add('connected'); $('openaiStatus').classList.add('on'); }
+  } catch (_) {}
+  const table = $('agentConfigTable'); if (!table) return;
+  table.innerHTML = '';
+  getAgents().forEach(ag => {
+    const models = modelsForAI(ag.ai);
+    const opts = models.map(m => `<option value="${esc(m.id)}"${m.id===ag.model?' selected':''}>${esc(m.name)}</option>`).join('');
+    const isCustom = !DEFAULT_AGENTS.find(d => d.id === ag.id);
+    const row = document.createElement('div');
+    row.className = 'acrow';
+    row.innerHTML =
+      `<div class="acrow-dot" style="background:${esc(ag.color)}"></div>
+       <div class="acrow-info"><div class="acrow-name">${esc(ag.name)}</div><div class="acrow-role">${esc(ag.role)}</div></div>
+       <div class="acrow-ai">
+         <button class="acrow-ai-btn${ag.ai==='claude'?' active-claude':''}" onclick="toggleAgentAI('${esc(ag.id)}','claude')">Claude</button>
+         <button class="acrow-ai-btn${ag.ai==='chatgpt'?' active-chatgpt':''}" onclick="toggleAgentAI('${esc(ag.id)}','chatgpt')">ChatGPT</button>
+       </div>
+       <div class="acrow-models"><select onchange="setAgentModel('${esc(ag.id)}',this.value)">${opts}</select></div>
+       ${isCustom ? `<button class="acrow-rm" title="Supprimer" onclick="removeAgent('${esc(ag.id)}')">✕</button>` : '<div></div>'}`;
+    table.appendChild(row);
+  });
+}
+
+function toggleAgentAI(id, ai) {
+  const agents = getAgents(); const ag = agents.find(a => a.id === id); if (!ag) return;
+  ag.ai = ai; ag.model = modelsForAI(ai)[0].id; saveAgents(agents); renderParametres(); renderEquipe();
+  flashHint('agentSaveHint', 'Enregistré ✓');
+}
+function setAgentModel(id, model) {
+  const agents = getAgents(); const ag = agents.find(a => a.id === id); if (!ag) return;
+  ag.model = model; saveAgents(agents); renderEquipe(); flashHint('agentSaveHint', 'Enregistré ✓');
+}
+function removeAgent(id) {
+  if (!confirm('Supprimer cet agent ?')) return;
+  saveAgents(getAgents().filter(a => a.id !== id)); renderParametres(); renderEquipe();
+}
+function saveAIKey(provider) {
+  const inp = $(provider === 'claude' ? 'claudeKey' : 'openaiKey');
+  if (!inp || !inp.value.trim()) return;
+  try { localStorage.setItem('mos_conn_' + provider, 'true'); } catch (_) {}
+  if (provider === 'claude') { $('claudeCard').classList.add('connected'); $('claudeStatus').classList.add('on'); flashHint('claudeMsg','Clé mémorisée localement ✓'); }
+  else { $('openaiCard').classList.add('connected'); $('openaiStatus').classList.add('on'); flashHint('openaiMsg','Clé mémorisée localement ✓'); }
+}
+function flashHint(id, msg) { const el=$(id); if(!el) return; el.textContent=msg; setTimeout(()=>{el.textContent='';},3000); }
+
+// ── Ajouter un agent (modal) ─────────────────────────────────────────
+let naSelectedColor = AGENT_COLORS[5];
+function openAddAgent() {
+  updateNaModels();
+  const picker = $('naColorPicker'); picker.innerHTML='';
+  AGENT_COLORS.forEach(c => {
+    const dot = document.createElement('div');
+    dot.className = 'color-swatch' + (c === naSelectedColor ? ' selected' : '');
+    dot.style.background = c;
+    dot.onclick = () => { naSelectedColor = c; picker.querySelectorAll('.color-swatch').forEach(d=>d.classList.remove('selected')); dot.classList.add('selected'); };
+    picker.appendChild(dot);
+  });
+  $('addAgentModal').classList.remove('hidden');
+  $('naName').focus();
+}
+function closeAddAgent() { $('addAgentModal').classList.add('hidden'); }
+function updateNaModels() {
+  const sel = $('naModel'); if(!sel) return;
+  sel.innerHTML = modelsForAI($('naAI').value).map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+}
+function submitNewAgent() {
+  const name = $('naName').value.trim(); const err = $('naErr');
+  if (!name) { err.textContent='Le nom est requis.'; return; } err.textContent='';
+  const ag = { id:'custom_'+Date.now(), name, role:$('naRole').value.trim()||'Agent personnalisé',
+    desc:$('naDesc').value.trim()||'', ai:$('naAI').value, model:$('naModel').value,
+    color:naSelectedColor, emoji:'🤖' };
+  const agents = getAgents(); agents.push(ag); saveAgents(agents);
+  closeAddAgent(); ['naName','naRole','naDesc'].forEach(id=>{const e=$(id);if(e)e.value='';});
+  renderParametres(); renderEquipe(); flashHint('agentSaveHint','Agent ajouté ✓');
+}
+// helper: in-app navigation
+function navigate(path) {
+  history.pushState(null,'',path);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
 
 // ---------- Auth helpers ----------
 function getToken() { try { return localStorage.getItem('mos_token') || ''; } catch (_) { return ''; } }
@@ -558,9 +855,22 @@ $('loginForm').onsubmit = async e => {
 };
 
 // ---------- Route / SPA ----------
-(function initRoute() {
+const AUTH_PAGES = {
+  '/dashboard': 'dashboard',
+  '/stratege': 'stratege',
+  '/pipeline': 'pipeline',
+  '/automatisations': 'automatisations',
+  '/equipe': 'equipe',
+  '/parametres': 'parametres',
+};
+
+function navigate(path) {
+  history.pushState(null, '', path);
+  initRoute();
+}
+
+function initRoute() {
   const path = window.location.pathname;
-  const AUTH_PAGES = { '/dashboard': 'dashboard', '/stratege': 'stratege', '/pipeline': 'pipeline', '/automatisations': 'automatisations' };
   const sectionId = AUTH_PAGES[path];
   if (!sectionId) return;
 
@@ -570,6 +880,9 @@ $('loginForm').onsubmit = async e => {
 
   $('hero').classList.add('hidden');
   $('navbar').classList.remove('hidden');
+
+  // Hide all auth sections, then show the matching one
+  Object.values(AUTH_PAGES).forEach(id => { const el = $(id); if (el) el.classList.add('hidden'); });
   $(sectionId).classList.remove('hidden');
 
   document.querySelectorAll('.nav-link').forEach(a => {
@@ -589,7 +902,12 @@ $('loginForm').onsubmit = async e => {
   }
 
   if (sectionId === 'stratege') goStep(1);
-})();
+  if (sectionId === 'equipe') renderEquipe();
+  if (sectionId === 'parametres') renderParametres();
+}
+
+window.addEventListener('popstate', initRoute);
+initRoute();
 
 function doLogout() {
   try { localStorage.removeItem('mos_token'); } catch (_) {}
