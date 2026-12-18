@@ -61,6 +61,17 @@ button{cursor:pointer;}
 .err{color:var(--red);font-size:.8rem;min-height:18px;margin-bottom:10px;}
 .actions{display:flex;gap:10px;justify-content:flex-end;}
 
+/* DASHBOARD */
+.dashboard{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;gap:28px;}
+.dash-head{text-align:center;}
+.dash-head h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:8px;}
+.dash-head p{color:var(--text2);font-size:.9rem;}
+.dash-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:700px;}
+.dash-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px 22px;width:200px;text-align:left;}
+.dash-card b{display:block;color:var(--gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.dash-card span{font-size:.88rem;color:var(--text2);line-height:1.5;}
+.dash-email{font-size:.8rem;color:var(--text3);}
+
 /* CHAT */
 .chat{display:flex;flex-direction:column;height:100vh;max-width:860px;margin:0 auto;}
 .chat-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);}
@@ -173,6 +184,33 @@ button{cursor:pointer;}
     <textarea id="input" maxlength="2000" placeholder="Votre réponse…"></textarea>
     <button class="btn" id="sendBtn" type="submit">Envoyer</button>
   </form>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard hidden" id="dashboard">
+  <div class="dash-head">
+    <div class="tagline">Tableau de bord</div>
+    <h1>Bienvenue sur <span>MOS</span></h1>
+    <p class="dash-email" id="dashEmail"></p>
+  </div>
+  <div class="dash-cards">
+    <div class="dash-card">
+      <b>Pipeline Vidéo</b>
+      <span>Votre stratégie de contenu IA est active et prête à produire.</span>
+    </div>
+    <div class="dash-card">
+      <b>Stratège IA</b>
+      <span>Démarrez votre prochaine rencontre strategique.</span>
+    </div>
+    <div class="dash-card">
+      <b>Automatisations</b>
+      <span>n8n + ComfyUI connectés et opérationnels.</span>
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+    <button class="btn" id="startChatBtn">Démarrer une rencontre</button>
+    <button class="btn btn-ghost" id="logoutBtn">Se déconnecter</button>
+  </div>
 </section>
 
 <script>
@@ -320,6 +358,31 @@ $('loginForm').onsubmit = async e => {
     window.location.href = r.redirect || '/';
   } catch (ex) { err.textContent = ex.message; }
   finally { $('loginSubmitBtn').disabled = false; $('loginSubmitBtn').textContent = 'Se connecter'; }
+};
+
+// ---------- Route / SPA ----------
+(function initRoute() {
+  const path = window.location.pathname;
+  if (path !== '/dashboard') return;
+  let token = '';
+  try { token = localStorage.getItem('mos_token') || ''; } catch (_) {}
+  if (!token) { window.location.replace('/'); return; }
+  $('hero').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  try {
+    const decoded = atob(token);
+    const payloadStr = decoded.slice(0, decoded.lastIndexOf('.'));
+    const payload = JSON.parse(payloadStr);
+    if (payload.email) $('dashEmail').textContent = payload.email;
+  } catch (_) {}
+})();
+if ($('logoutBtn')) $('logoutBtn').onclick = () => {
+  try { localStorage.removeItem('mos_token'); } catch (_) {}
+  window.location.href = '/';
+};
+if ($('startChatBtn')) $('startChatBtn').onclick = () => {
+  $('dashboard').classList.add('hidden');
+  $('overlay').classList.remove('hidden');
 };
 
 </script>
