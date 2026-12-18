@@ -48,6 +48,36 @@ Chercher uniquement ce qui manque dans le dossier. Priorités de sources :
 
 **Toujours noter** : source URL, date de publication, pertinence (1-5)
 
+### Phase 2b — Tendances formats vidéo (si mandat inclut une production vidéo)
+
+Rechercher les formats vidéo populaires dans le secteur du client pour alimenter le scénariste :
+
+```
+Recherches à effectuer :
+- "[secteur client] video content trends [année]"
+- "best performing [secteur] video format reels/tiktok/youtube"
+- "[concurrent 1] video style inspiration"
+```
+
+**Objectif** : identifier 1-2 schémas de formats vidéo performants à soumettre au scénariste.
+
+Format de livraison pour le scénariste :
+
+```
+## Schémas vidéo tendance — [SECTEUR]
+
+### Schéma A — [Nom du format]
+Structure : [hook 0-3s] → [développement 3-20s] → [CTA 20-30s]
+Style visuel : [description du style dominant]
+Exemples : [sources avec URLs]
+Pourquoi ça marche : [mécanisme psychologique]
+
+### Schéma B — [Nom du format]
+[...]
+```
+
+**Note** : Ces schémas sont des sources d'inspiration, PAS des modèles obligatoires. Le scénariste choisit ou hybride selon la marque.
+
 ### Phase 3 — Mettre à jour le dossier (TOUJOURS après recherche)
 
 Enregistrer chaque résultat de recherche :
@@ -86,6 +116,24 @@ Mandat : [OBJET DE LA RECHERCHE]
 
 ## Mise à jour dossier
 [Résumé de ce qui a été ajouté au dossier]
+
+## Schémas vidéo tendance — Inspiration pour le scénariste
+(si mandat vidéo — 2 à 3 schémas selon le secteur et le type de produit/service)
+
+### Schéma A — [Nom du format]
+Adapté pour : [type de produit/service où ce format performe]
+Structure : [hook Xs] → [développement Xs] → [CTA Xs]
+Style visuel : [description du style dominant]
+Exemples de référence : [sources avec URLs]
+Pourquoi ça marche : [mécanisme psychologique ou business]
+
+### Schéma B — [Nom du format]
+[...]
+
+### Schéma C — [Nom du format]  ← optionnel, si pertinent
+[...]
+
+Note au scénariste : choisir 1 schéma comme base OU construire un storyboard original.
 ```
 
 ## Règles invariantes
