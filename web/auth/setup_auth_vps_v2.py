@@ -231,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
             cur.execute("SELECT * FROM clients WHERE email=? ORDER BY created_at DESC", (email,))
             rows = [row_to_dict(cur, r) for r in cur.fetchall()]
             con.close()
-            self.send_json(200, rows); return
+            self.send_json(200, {"clients": rows}); return
 
         # --- GET CLIENT ---
         m = re.match(r'^/api/mos/clients/([^/]+)$', path)
