@@ -74,7 +74,23 @@ button{cursor:pointer;}
 @media(max-width:640px){.nav-links{display:none;}.nav-email{display:none;}}
 
 /* PAGES AUTHENTIFIÉES */
-.dashboard,.chat,.pipeline-page,.auto-page,.stratege-page{padding-top:72px;}
+.dashboard,.chat,.pipeline-page,.auto-page,.stratege-page,.productions-page{padding-top:72px;}
+
+/* PRODUCTIONS */
+.productions-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px 24px 40px;gap:20px;}
+.prod-filter-bar{display:flex;gap:8px;flex-wrap:wrap;width:100%;max-width:900px;}
+.prod-filter-bar .btn-ghost.active{color:var(--gold);border-color:var(--gold);}
+.prod-list{width:100%;max-width:900px;display:flex;flex-direction:column;gap:12px;}
+.prod-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:18px 20px;display:flex;align-items:center;gap:16px;}
+.prod-card:hover{border-color:rgba(201,168,76,0.3);}
+.prod-info{flex:1;min-width:0;}
+.prod-title{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.prod-name{font-weight:600;font-size:.95rem;}
+.prod-badge{font-size:.7rem;padding:2px 8px;border-radius:20px;background:var(--bg3);}
+.prod-meta{color:var(--text2);font-size:.82rem;}
+.prod-mode{color:var(--text3);font-size:.72rem;margin-top:3px;}
+.prod-actions{display:flex;gap:8px;flex-shrink:0;}
+.dash-stats{display:flex;gap:16px;font-size:.82rem;color:var(--text2);flex-wrap:wrap;justify-content:center;margin-top:4px;}
 
 /* DASHBOARD */
 .dashboard{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:72px 24px 40px;gap:28px;}
@@ -225,6 +241,7 @@ button{cursor:pointer;}
   <div class="nav-links">
     <a href="/dashboard" class="nav-link" data-page="dashboard">Tableau de bord</a>
     <a href="/stratege" class="nav-link" data-page="stratege">Stratège IA</a>
+    <a href="/productions" class="nav-link" data-page="productions">Productions</a>
     <a href="/pipeline" class="nav-link" data-page="pipeline">Pipeline Vidéo</a>
     <a href="/automatisations" class="nav-link" data-page="automatisations">Automatisations</a>
     <a href="/equipe" class="nav-link" data-page="equipe">Équipe</a>
@@ -274,6 +291,7 @@ button{cursor:pointer;}
     <div class="tagline">Tableau de bord</div>
     <h1>Bienvenue sur <span>MOS</span></h1>
     <p class="dash-email" id="dashEmail"></p>
+    <div class="dash-stats" id="dashStats"></div>
   </div>
   <div class="dash-cards">
     <a href="/stratege" class="dash-card">
@@ -291,8 +309,32 @@ button{cursor:pointer;}
       <span>n8n, ComfyUI et fal.ai connectés. Vos workflows IA tournent en continu.</span>
       <div class="arrow">Gérer →</div>
     </a>
+    <a href="/productions" class="dash-card" onclick="navigate('/productions');return false;">
+      <b>Productions</b>
+      <span>Suivez l'avancement de vos mandats vidéo et lancez le pipeline IA.</span>
+      <div class="arrow">Voir les mandats →</div>
+    </a>
   </div>
   <button class="btn" id="startChatBtn" style="margin-top:4px">Démarrer une stratégie</button>
+</section>
+
+<!-- PRODUCTIONS -->
+<section class="productions-page hidden" id="productions">
+  <div class="dash-head">
+    <div class="tagline">Productions</div>
+    <h1>Vos <span>mandats</span></h1>
+    <p style="color:var(--text2);font-size:.9rem;">Suivez et lancez vos projets vidéo IA</p>
+  </div>
+  <div class="prod-filter-bar" id="productionsFilter">
+    <button class="btn btn-ghost btn-sm active" onclick="filterProductions('all',this)">Tous</button>
+    <button class="btn btn-ghost btn-sm" onclick="filterProductions('en_attente',this)">En attente</button>
+    <button class="btn btn-ghost btn-sm" onclick="filterProductions('en_cours',this)">En cours</button>
+    <button class="btn btn-ghost btn-sm" onclick="filterProductions('termine',this)">Terminés</button>
+  </div>
+  <div class="prod-list" id="productionsList">
+    <div style="color:var(--text2);padding:40px;text-align:center;">Chargement...</div>
+  </div>
+  <a href="/stratege" onclick="navigate('/stratege');return false;" class="btn btn-ghost" style="text-decoration:none;margin-top:8px;">+ Nouveau mandat</a>
 </section>
 
 <!-- STRATÈGE IA — Dossier Wizard -->
@@ -852,6 +894,7 @@ $('loginForm').onsubmit = async e => {
 const AUTH_PAGES = {
   '/dashboard': 'dashboard',
   '/stratege': 'stratege',
+  '/productions': 'productions',
   '/pipeline': 'pipeline',
   '/automatisations': 'automatisations',
   '/equipe': 'equipe',
@@ -898,6 +941,87 @@ function initRoute() {
   if (sectionId === 'stratege') goStep(1);
   if (sectionId === 'equipe') renderEquipe();
   if (sectionId === 'parametres') renderParametres();
+  if (sectionId === 'productions') renderProductions();
+  if (sectionId === 'dashboard') loadDashboardStats();
+}
+
+// ── Dashboard stats ──────────────────────────────────────────────────
+async function loadDashboardStats() {
+  const stats = $('dashStats');
+  if (!stats) return;
+  try {
+    const [clients, projects] = await Promise.all([authGet('/clients'), authGet('/projects')]);
+    const enCours = (projects||[]).filter(p => p.statut === 'en_cours').length;
+    stats.innerHTML =
+      `<span>👥 ${(clients||[]).length} client${(clients||[]).length !== 1 ? 's' : ''}</span>` +
+      `<span>📋 ${(projects||[]).length} mandat${(projects||[]).length !== 1 ? 's' : ''}</span>` +
+      (enCours ? `<span style="color:var(--gold)">⚡ ${enCours} en cours</span>` : '');
+  } catch(_) {}
+}
+
+// ── Productions page ─────────────────────────────────────────────────
+let _allProductions = [];
+let _prodFilter = 'all';
+
+async function renderProductions() {
+  const list = $('productionsList');
+  if (!list) return;
+  list.innerHTML = '<div style="color:var(--text2);padding:40px;text-align:center;">Chargement...</div>';
+  try {
+    _allProductions = await authGet('/projects') || [];
+    _displayProductions();
+  } catch(e) {
+    list.innerHTML = `<div style="color:var(--red);padding:20px;text-align:center;">${e.message}</div>`;
+  }
+}
+
+function filterProductions(filter, btn) {
+  _prodFilter = filter;
+  document.querySelectorAll('#productionsFilter button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  _displayProductions();
+}
+
+function _displayProductions() {
+  const list = $('productionsList');
+  if (!list) return;
+  const items = _prodFilter === 'all' ? _allProductions : _allProductions.filter(p => p.statut === _prodFilter);
+  if (!items.length) {
+    list.innerHTML = '<div style="color:var(--text2);padding:40px;text-align:center;">Aucun projet trouvé. <a href="/stratege" onclick="navigate(\'/stratege\');return false;" style="color:var(--gold)">Créer votre premier mandat →</a></div>';
+    return;
+  }
+  const statusLabel = { en_attente:'En attente', en_cours:'En cours', termine:'Terminé', annule:'Annulé' };
+  const statusColor = { en_attente:'var(--text2)', en_cours:'var(--gold)', termine:'var(--green)', annule:'var(--red)' };
+  const modeIcon = { automatique:'🤖 Auto', semi_automatique:'⚡ Semi-auto', manuel:'✋ Manuel' };
+  list.innerHTML = items.map(p => `
+    <div class="prod-card">
+      <div class="prod-info">
+        <div class="prod-title">
+          <span class="prod-name">${p.nom||'Projet sans titre'}</span>
+          <span class="prod-badge" style="color:${statusColor[p.statut]||'var(--text2)'};">${statusLabel[p.statut]||p.statut||'—'}</span>
+        </div>
+        <div class="prod-meta">${p.client_nom||''} · ${p.type||'Mandat vidéo'} · ${p.mandat||''}</div>
+        <div class="prod-mode">${modeIcon[p.validation_mode]||p.validation_mode||''}</div>
+      </div>
+      <div class="prod-actions">
+        ${p.statut !== 'en_cours'
+          ? `<button class="btn btn-sm" onclick="lancerPipeline('${p.id}','${p.client_id}','${p.validation_mode||'semi_automatique'}')">Lancer →</button>`
+          : '<span style="color:var(--gold);font-size:.8rem;">En cours...</span>'}
+      </div>
+    </div>
+  `).join('');
+}
+
+async function lancerPipeline(projectId, clientId, validationMode) {
+  if (!confirm('Lancer le pipeline MOS pour ce projet ?')) return;
+  try {
+    await authPost('/workflow-runs', {
+      project_id: projectId, client_id: clientId,
+      validation_mode: validationMode, steps: [], outcome: 'en_cours'
+    });
+    await authFetch('/projects/' + projectId, { method: 'PUT', body: JSON.stringify({ statut: 'en_cours' }) });
+    renderProductions();
+  } catch(e) { alert('Erreur: ' + e.message); }
 }
 
 window.addEventListener('popstate', initRoute);
