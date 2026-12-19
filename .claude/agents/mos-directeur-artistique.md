@@ -130,6 +130,33 @@ Duration: [secondes]
 Loop: [yes / no]
 ```
 
+#### explainer-video (MP4 1080p — format éducatif/narratif)
+```
+Style: [kurzgesagt / 3blue1brown / vox / fern / minimal / corporate]
+  → kurzgesagt : éducatif émotionnel, iconique, coloré (B2C, storytelling)
+  → 3blue1brown : concepts techniques, précis, épuré (tech, SaaS)
+  → vox : explication sociale/économique, journalistique (thought leadership)
+  → fern : productivité, growth, clean (LinkedIn, B2B)
+  → minimal : premium, typographique, luxe (marques haut de gamme)
+  → corporate : pitches, présentations internes (B2B entreprise)
+Template: [motion-graphics / data-viz / narrative / product-demo]
+Color palette primary: [hex primaire depuis charte graphique]
+Color palette secondary: [hex secondaire depuis charte graphique]
+Voice speed: [0.9 / 1.0 / 1.1 selon le ton de la marque]
+Music: [ambient / upbeat / corporate / none]
+Duration target: [60s / 90s / 120s max]
+Captions: enabled (toujours)
+Logo position: [bottom-right / bottom-left / none]
+Platform: [instagram-reels / linkedin-video / youtube-shorts / youtube]
+```
+
+Critères de sélection du style :
+- Charte premium ou ton luxe → `minimal`
+- Marque tech / SaaS → `3blue1brown` ou `fern`
+- Marque lifestyle / B2C → `kurzgesagt`
+- Contenu éducatif / thought leadership → `vox` ou `3blue1brown`
+- Présentation institutionnelle → `corporate`
+
 ### Moodboard textuel
 
 Pour chaque projet, créer un moodboard descriptif :
