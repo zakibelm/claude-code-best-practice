@@ -1,5 +1,7 @@
 -- =============================================================================
 -- MOS v4.1-RC1 — Sprint 4 : fal.ai Async Queue + Webhook + Sweeper
+-- LEGACY (v4.1-RC1): fal.ai removed in favour of Blotato Design.
+-- Keep this file for historical data only. New pipeline: ComfyUI → Blotato Design → Blotato Publish.
 -- =============================================================================
 -- Note : fal_video_queue, queue_fal_video, mark_fal_failed et
 --        fal_video_stuck_jobs sont déjà créés en Sprint 1.
