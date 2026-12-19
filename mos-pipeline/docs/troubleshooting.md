@@ -16,12 +16,12 @@ Then re-run the migration. Use `--single-transaction` so partial runs roll back 
 
 ### 2. Webhook not received by n8n
 
-**Symptom**: fal.ai job completes but video_url never appears in Supabase.  
+**Symptom**: Blotato Design completes but design_url never appears in Supabase.  
 **Cause**: n8n webhook URL not reachable from the internet, or workflow is inactive.  
 **Fix**:
 - Confirm `PUBLIC_WEBHOOK_BASE_URL` is a public URL (not localhost)
-- Check the Fal Webhook workflow is **active** in n8n (green toggle)
-- The Fal Sweeper runs every 30 min as a safety net — wait for it or trigger manually
+- Check the Blotato Design Webhook workflow is **active** in n8n (green toggle)
+- The Blotato Sweeper runs every 30 min as a safety net — wait for it or trigger manually
 
 ---
 
@@ -36,14 +36,14 @@ Then re-run the migration. Use `--single-transaction` so partial runs roll back 
 
 ---
 
-### 4. fal.ai returns FAILED without an error message
+### 4. Blotato Design returns FAILED without an error message
 
-**Symptom**: `fal_status = 'FAILED'`, `error_log` is empty.  
-**Cause**: fal.ai job failed before generating an error message (e.g., invalid image URL).  
+**Symptom**: `blotato_status = 'FAILED'`, `error_log` is empty.  
+**Cause**: Blotato Design job failed before generating an error message (e.g., invalid image URL or template ID).  
 **Fix**:
 - Check `reference_image_url` is publicly accessible
-- Try submitting the same payload manually via `curl` to `queue.fal.run/{model}`
-- Review the fal.ai dashboard for the `request_id`
+- Verify `BLOTATO_TEMPLATE_ID` is valid via `blotato_list_design_templates`
+- Review the Blotato dashboard for the design job ID
 
 ---
 
@@ -74,16 +74,16 @@ Then re-run the migration. Use `--single-transaction` so partial runs roll back 
 ```sql
 DELETE FROM processing_locks
 WHERE client_id = 'YOUR_CLIENT_ID'
-  AND lock_type = 'fal_video';
+  AND lock_type = 'blotato_design';
 ```
 
 ---
 
-### 8. Fal Sweeper workflow doesn't start
+### 8. Blotato Sweeper workflow doesn't start
 
 **Symptom**: Sweeper cron hasn't fired in over an hour.  
 **Cause**: Workflow is inactive in n8n.  
-**Fix**: Open n8n → MOS-v4.1-Fal-Sweeper → toggle to **active**.  
+**Fix**: Open n8n → MOS-v4.1-Blotato-Sweeper → toggle to **active**.  
 Note: n8n cron triggers only fire when the workflow is active.
 
 ---
