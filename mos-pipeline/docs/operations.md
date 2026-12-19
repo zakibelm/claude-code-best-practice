@@ -17,7 +17,7 @@ ORDER BY count DESC;
 
 Red flags:
 - More than 3 records in `dead_letter` → investigate immediately
-- Records stuck in `image_generating` or `video_generating` for > 2h → check ComfyUI / fal.ai status
+- Records stuck in `image_generating` or `design_generating` for > 2h → check ComfyUI / Blotato Design status
 - No records updated in the last hour during business hours → check if n8n workflows are active
 
 ## Restarting a Dead-Letter Job
@@ -60,7 +60,7 @@ WHERE id = 'YOUR_ALERT_ID';
 | Workflow | Trigger | Purpose |
 |---|---|---|
 | Notion Sync | Every 5 min | Detect new/updated video records |
-| Fal Sweeper | Every 30 min | Recover missed fal.ai webhooks |
+| Blotato Sweeper | Every 30 min | Recover missed Blotato Design completions |
 | Learning Loop | Daily at 02:00 | Ingest KPIs + update memory weights |
 
 To verify a workflow is active: open n8n → Workflows → check the green/grey toggle.
@@ -81,4 +81,4 @@ GROUP BY c.name
 ORDER BY total_cad DESC;
 ```
 
-Cost breakdown per video: `cost_comfyui_cad + cost_fal_cad + cost_openrouter_cad = cost_total_cad` (computed column).
+Cost breakdown per post: `cost_comfyui_cad + cost_blotato_cad + cost_openrouter_cad = cost_total_cad` (computed column).

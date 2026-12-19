@@ -6,8 +6,7 @@
 - **n8n** instance (self-hosted or cloud) — v1.x or later
 - **ComfyUI** instance with SDXL base checkpoint
 - **Supabase** project (free tier works for development)
-- **fal.ai** account with API key
-- **Blotato** account with API key
+- **Blotato** account with API key (for design generation and publishing)
 - **Notion** workspace with integration token
 - **OpenRouter** account with API key
 
@@ -59,14 +58,11 @@ $env:DATABASE_URL = "postgresql://..."
 
 1. Open your n8n instance
 2. Go to **Workflows** → **Import from file**
-3. Import each file from the `n8n/` directory (9 workflows total):
+3. Import each file from the `n8n/` directory (6 workflows total):
    - `MOS-v4.1-Notion-Sync.json`
    - `MOS-v4.1-Script-Agent.json`
    - `MOS-v4.1-ComfyUI-Submit.json`
    - `MOS-v4.1-ComfyUI-Callback.json`
-   - `MOS-v4.1-Fal-Submit.json`
-   - `MOS-v4.1-Fal-Webhook.json`
-   - `MOS-v4.1-Fal-Sweeper.json`
    - `MOS-v4.1-Blotato-Publish.json`
    - `MOS-v4.1-Learning-Loop.json`
 4. In n8n **Settings** → **Environment Variables**, add all variables from `.env`
@@ -91,7 +87,7 @@ Each n8n workflow must be **toggled to active** after import:
 2. Click the toggle in the top-right corner
 3. Confirm activation
 
-Webhook-based workflows will display their public URL once activated. Copy the fal.ai callback URL and confirm it matches `PUBLIC_WEBHOOK_BASE_URL/webhook/mos-fal-callback`.
+Webhook-based workflows will display their public URL once activated. Confirm it matches `PUBLIC_WEBHOOK_BASE_URL/webhook/mos-blotato-callback`.
 
 ---
 

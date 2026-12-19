@@ -3,7 +3,7 @@
 [![Validate JSON](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml/badge.svg)](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml)
 [![Secret Scan](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml/badge.svg?event=push&label=secrets)](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml)
 
-Automated video production pipeline: Notion brief → AI script → reference image → AI video → social scheduling.
+Automated content production pipeline: Notion brief → AI script → reference image → Blotato Design → social scheduling.
 
 ---
 
@@ -31,11 +31,11 @@ export DATABASE_URL="postgresql://postgres:PASSWORD@db.PROJECT.supabase.co:5432/
 
 **Step 4** — Create the `mos-images` storage bucket in Supabase (public)
 
-**Step 5** — Import all 9 workflows into n8n from the `n8n/` directory
+**Step 5** — Import all 6 workflows into n8n from the `n8n/` directory
 
 **Step 6** — Set all env vars in n8n Settings → Environment Variables
 
-**Step 7** — Toggle all 9 workflows to **Active** in n8n
+**Step 7** — Toggle all 6 workflows to **Active** in n8n
 
 Full details in [`docs/setup.md`](docs/setup.md).
 
@@ -45,12 +45,12 @@ Full details in [`docs/setup.md`](docs/setup.md).
 
 ### Novice
 → Follow [`docs/setup.md`](docs/setup.md) step by step.  
-→ Use the default configuration — everything works out of the box with ComfyUI + fal.ai Kling.  
+→ Use the default configuration — everything works out of the box with ComfyUI + Blotato Design.  
 → If something breaks, consult [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 ### Standard
 → Customize the script agent prompt in `prompts/video-script-agent.md`.  
-→ Switch the video model by changing `FAL_VIDEO_MODEL` in `.env` (see `.env.example` for supported models).  
+→ Switch the design template by changing `BLOTATO_TEMPLATE_ID` in `.env` (see `.env.example` for details).  
 → Bring your own reference images by skipping ComfyUI and setting `reference_image_url` directly in Notion.
 
 ### Expert
@@ -82,12 +82,13 @@ mos-pipeline/
 
 ## Pipeline Stages
 
-| Stage | Tool | n8n Workflow |
+| Stage | Tool | n8n Workflow / Agent |
 |---|---|---|
 | Content sync | Notion | MOS-v4.1-Notion-Sync |
 | Script generation | OpenRouter (LLM) | MOS-v4.1-Script-Agent |
 | Reference image | ComfyUI (SDXL) | MOS-v4.1-ComfyUI-Submit / Callback |
-| Video generation | fal.ai | MOS-v4.1-Fal-Submit / Webhook / Sweeper |
+| Design generation | Blotato Design | MOS-v4.1-Blotato-Publish |
+| Explainer video (opt.) | explainer-video (Three.js) | mos-explainer-video agent |
 | Publishing | Blotato | MOS-v4.1-Blotato-Publish |
 | Analytics | Supabase | MOS-v4.1-Learning-Loop |
 
