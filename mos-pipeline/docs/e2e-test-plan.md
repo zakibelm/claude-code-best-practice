@@ -40,11 +40,11 @@ WHERE titre = 'Test MOS Pipeline';
 
 ### Step 2 — Script Agent generates the video script
 - **Trigger**: Notion Sync detects `statut = 'a_scripter'` and calls Script Agent
-- **Expected**: `prompt_fal`, `prompt_comfyui`, `negative_prompt` fields populated; `statut = 'script_approved'`
+- **Expected**: `prompt_blotato`, `prompt_comfyui`, `negative_prompt` fields populated; `statut = 'script_approved'`
 
 **SQL validation**:
 ```sql
-SELECT statut, prompt_fal, prompt_comfyui
+SELECT statut, prompt_blotato, prompt_comfyui
 FROM video_production_notion
 WHERE titre = 'Test MOS Pipeline';
 -- Expected: statut = 'script_approved', prompts non-null
@@ -67,40 +67,40 @@ WHERE v.titre = 'Test MOS Pipeline';
 
 ---
 
-### Step 4 — fal.ai generates the video
-- **Trigger**: Notion Sync detects `image_approved`, calls Fal Submit
-- **Expected**: fal.ai job queued; `fal_status = 'processing'`
+### Step 4 — Blotato Design generates the carousel
+- **Trigger**: Notion Sync detects `image_approved`, calls Blotato Design Submit
+- **Expected**: Blotato Design job queued; `blotato_status = 'processing'`
 
 **SQL validation**:
 ```sql
-SELECT fal_status, fal_request_id
-FROM fal_video_queue
+SELECT blotato_status, blotato_design_id
+FROM blotato_design_queue
 WHERE video_id = (
   SELECT id FROM video_production_notion WHERE titre = 'Test MOS Pipeline'
 );
--- Expected: fal_status = 'processing', fal_request_id non-null
+-- Expected: blotato_status = 'processing', blotato_design_id non-null
 ```
 
 ---
 
-### Step 5 — Fal Webhook / Sweeper completes the job
-- **Trigger**: fal.ai webhook OR Sweeper (within 30 min)
-- **Expected**: `fal_status = 'completed'`, `video_url` populated; `statut = 'video_generee'`
+### Step 5 — Blotato Design Webhook / Sweeper completes the job
+- **Trigger**: Blotato Design webhook OR Sweeper (within 30 min)
+- **Expected**: `blotato_status = 'completed'`, `design_url` populated; `statut = 'design_genere'`
 
 **SQL validation**:
 ```sql
-SELECT fal_status, video_url
-FROM fal_video_queue
+SELECT blotato_status, design_url
+FROM blotato_design_queue
 WHERE video_id = (
   SELECT id FROM video_production_notion WHERE titre = 'Test MOS Pipeline'
 );
--- Expected: fal_status = 'completed', video_url starts with https://
+-- Expected: blotato_status = 'completed', design_url starts with https://
 ```
 
 ---
 
 ### Step 6 — Blotato schedules the publication
-- **Trigger**: Notion Sync detects `video_generee`, calls Blotato Publish
+- **Trigger**: Notion Sync detects `design_genere`, calls Blotato Publish
 - **Expected**: Post scheduled in Blotato; `statut = 'scheduled'`; `blotato_publication_log` has an entry
 
 **SQL validation**:
@@ -129,4 +129,4 @@ WHERE client_id = (SELECT id FROM clients WHERE name = 'Test Client');
 ## Pass Criteria
 
 All 7 steps complete without errors and all SQL validations return expected results.  
-Total time budget: < 45 minutes from Step 1 to Step 6 (video generation is the bottleneck).
+Total time budget: < 45 minutes from Step 1 to Step 6 (Blotato Design generation is the bottleneck).
