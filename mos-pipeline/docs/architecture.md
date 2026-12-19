@@ -10,6 +10,7 @@ flowchart TD
     RAG["RAG Context\n(video_memory_notion)"]
     ComfyUI["ComfyUI\n(SDXL reference image)"]
     BlotatoDesign["Blotato Design\n(carousel & designs)"]
+    ExplainerVideo["explainer-video\n(Three.js / WebGL)"]
     Blotato["Blotato\n(schedule & publish)"]
     KPI["KPI Ingest\n(engagement metrics)"]
     Loop["Learning Loop\n(upsert_video_memory)"]
@@ -17,9 +18,11 @@ flowchart TD
     Notion -->|"new/updated record"| Sync
     Sync -->|"script_approved"| Script
     RAG -->|"context injection"| Script
-    Script -->|"prompt_comfyui"| ComfyUI
+    Script -->|"format=carousel\nprompt_comfyui"| ComfyUI
+    Script -->|"format=explainer_video\nscript+style"| ExplainerVideo
     ComfyUI -->|"reference_image_url"| BlotatoDesign
     BlotatoDesign -->|"design_url"| Blotato
+    ExplainerVideo -->|"mp4_url"| Blotato
     Blotato -->|"published"| KPI
     KPI -->|"engagement_rate"| Loop
     Loop -->|"updated weights"| RAG
@@ -50,6 +53,7 @@ flowchart TD
 | Orchestration | n8n (self-hosted or cloud) |
 | Image generation | ComfyUI + SDXL base |
 | Design generation | Blotato Design (carousels, slideshows) |
+| Explainer video | explainer-video (Three.js / WebGL / Canvas) |
 | Script generation | OpenRouter (Claude, GPT-4, etc.) |
 | Publishing | Blotato |
 | Content source | Notion |
