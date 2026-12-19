@@ -3,7 +3,7 @@
 [![Validate JSON](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml/badge.svg)](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml)
 [![Secret Scan](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml/badge.svg?event=push&label=secrets)](https://github.com/zakibelm/mos-pipeline/actions/workflows/validate.yml)
 
-Automated video production pipeline: Notion brief → AI script → reference image → AI video → social scheduling.
+Automated content production pipeline: Notion brief → AI script → reference image → Blotato Design → social scheduling.
 
 ---
 
@@ -45,12 +45,12 @@ Full details in [`docs/setup.md`](docs/setup.md).
 
 ### Novice
 → Follow [`docs/setup.md`](docs/setup.md) step by step.  
-→ Use the default configuration — everything works out of the box with ComfyUI + fal.ai Kling.  
+→ Use the default configuration — everything works out of the box with ComfyUI + Blotato Design.  
 → If something breaks, consult [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 ### Standard
 → Customize the script agent prompt in `prompts/video-script-agent.md`.  
-→ Switch the video model by changing `FAL_VIDEO_MODEL` in `.env` (see `.env.example` for supported models).  
+→ Switch the design template by changing `BLOTATO_TEMPLATE_ID` in `.env` (see `.env.example` for details).  
 → Bring your own reference images by skipping ComfyUI and setting `reference_image_url` directly in Notion.
 
 ### Expert
