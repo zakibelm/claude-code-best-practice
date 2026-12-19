@@ -78,19 +78,24 @@ Ambiance générale : [mood board textuel en 3-5 adjectifs]
 
 ### Prompts optimisés par outil
 
-#### fal.ai / Flux (images statiques)
+#### Blotato Design (carousels & designs)
 ```
-[SUJET PRINCIPAL], [STYLE VISUEL], [ÉCLAIRAGE], [COMPOSITION], 
-[AMBIANCE], [COULEURS], professional commercial photography, 
-high quality, 8k resolution, [ÉLÉMENTS À EXCLURE avec --no]
+Template: [slideshow / carousel / quote-card / infographic]
+Image source: [URL de l'image ComfyUI générée]
+Brand colors: [hex primaire, secondaire]
+Headline: [titre principal en 5-8 mots max]
+Subtext: [sous-titre ou corps de texte]
+CTA: [appel à l'action si applicable]
+Platform: [instagram / linkedin / facebook]
 ```
 
 Exemple structuré :
 ```
-Prompt positif: [description détaillée en anglais, 50-100 mots]
-Negative prompt: blurry, low quality, text, watermark, deformed, ugly
-Aspect ratio: [1:1 / 9:16 / 16:9 / 4:5]
-Style: [photography / illustration / 3d render]
+Template: carousel-product
+Slides: 3-5 (hook → bénéfice 1 → bénéfice 2 → CTA)
+Chaque slide: image ComfyUI + texte overlay brand
+Aspect ratio: [1:1 / 9:16 / 4:5 selon plateforme]
+Style: [brand colors + typography de la charte]
 ```
 
 #### Higgsfield (vidéo générative)
