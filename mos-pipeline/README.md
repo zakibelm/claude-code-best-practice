@@ -31,11 +31,11 @@ export DATABASE_URL="postgresql://postgres:PASSWORD@db.PROJECT.supabase.co:5432/
 
 **Step 4** — Create the `mos-images` storage bucket in Supabase (public)
 
-**Step 5** — Import all 9 workflows into n8n from the `n8n/` directory
+**Step 5** — Import all 6 workflows into n8n from the `n8n/` directory
 
 **Step 6** — Set all env vars in n8n Settings → Environment Variables
 
-**Step 7** — Toggle all 9 workflows to **Active** in n8n
+**Step 7** — Toggle all 6 workflows to **Active** in n8n
 
 Full details in [`docs/setup.md`](docs/setup.md).
 
@@ -87,7 +87,7 @@ mos-pipeline/
 | Content sync | Notion | MOS-v4.1-Notion-Sync |
 | Script generation | OpenRouter (LLM) | MOS-v4.1-Script-Agent |
 | Reference image | ComfyUI (SDXL) | MOS-v4.1-ComfyUI-Submit / Callback |
-| Video generation | fal.ai | MOS-v4.1-Fal-Submit / Webhook / Sweeper |
+| Design generation | Blotato Design | MOS-v4.1-Blotato-Publish |
 | Publishing | Blotato | MOS-v4.1-Blotato-Publish |
 | Analytics | Supabase | MOS-v4.1-Learning-Loop |
 
