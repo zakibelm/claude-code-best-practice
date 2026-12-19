@@ -1,6 +1,9 @@
 plan/
 .vscode/
 
+# TTS model binary files
+*.bin
+
 # Browser-automation verification artifacts (Playwright MCP / agent screenshots)
 .playwright-mcp/
 *-check.png
