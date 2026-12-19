@@ -82,12 +82,13 @@ mos-pipeline/
 
 ## Pipeline Stages
 
-| Stage | Tool | n8n Workflow |
+| Stage | Tool | n8n Workflow / Agent |
 |---|---|---|
 | Content sync | Notion | MOS-v4.1-Notion-Sync |
 | Script generation | OpenRouter (LLM) | MOS-v4.1-Script-Agent |
 | Reference image | ComfyUI (SDXL) | MOS-v4.1-ComfyUI-Submit / Callback |
 | Design generation | Blotato Design | MOS-v4.1-Blotato-Publish |
+| Explainer video (opt.) | explainer-video (Three.js) | mos-explainer-video agent |
 | Publishing | Blotato | MOS-v4.1-Blotato-Publish |
 | Analytics | Supabase | MOS-v4.1-Learning-Loop |
 
