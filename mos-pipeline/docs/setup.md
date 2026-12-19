@@ -6,8 +6,7 @@
 - **n8n** instance (self-hosted or cloud) — v1.x or later
 - **ComfyUI** instance with SDXL base checkpoint
 - **Supabase** project (free tier works for development)
-- **fal.ai** account with API key
-- **Blotato** account with API key
+- **Blotato** account with API key (for design generation and publishing)
 - **Notion** workspace with integration token
 - **OpenRouter** account with API key
 
@@ -91,7 +90,7 @@ Each n8n workflow must be **toggled to active** after import:
 2. Click the toggle in the top-right corner
 3. Confirm activation
 
-Webhook-based workflows will display their public URL once activated. Copy the fal.ai callback URL and confirm it matches `PUBLIC_WEBHOOK_BASE_URL/webhook/mos-fal-callback`.
+Webhook-based workflows will display their public URL once activated. Confirm it matches `PUBLIC_WEBHOOK_BASE_URL/webhook/mos-blotato-callback`.
 
 ---
 
